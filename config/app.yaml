@@ -1,0 +1,13 @@
+workspace: ./workspace
+knowledge: ./knowledge
+task: ./task
+mode: multi
+on_error: continue
+log_dir: ./logs
+log_level: info
+log_stdout: false
+log_file: true
+max_limit: 20000
+output_format: aip
+heartbeat: 30
+execute_log_max_files: 100

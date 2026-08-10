@@ -1,0 +1,29 @@
+#pragma once
+
+#include <string>
+#include <any>
+#include <optional>
+#include <cstdint>
+
+namespace aip {
+namespace engine {
+
+// AIP 统一结果结构
+struct Result {
+    std::string id;
+    std::string code;   // "20"成功, "21"截断, "40"通用错误, "41"指令未找到, "42"文件不存在, "45"沙盒限制, "50"超时等
+    std::string text;
+    std::any data;
+    bool truncated = false;
+    std::optional<int> read_bytes;
+    std::optional<int> total_bytes;
+
+    // 工厂方法
+    static Result success(const std::string& id, std::any data = {});
+    static Result error(const std::string& id, const std::string& text, const std::string& code = "40");
+    static Result fileNotFound(const std::string& id, const std::string& path);
+    static Result commandNotFound(const std::string& id, const std::string& cmdName);
+};
+
+} // namespace engine
+} // namespace aip

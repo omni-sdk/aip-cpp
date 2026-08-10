@@ -1,0 +1,27 @@
+# 编译产物
+*.exe
+*.o
+*.obj
+*.out
+
+# 测试工作区
+test_workspace/
+stress_workspace/
+stress_workspace*/
+test_workspace*/
+
+# 临时文件
+*.tmp
+*.log
+logs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 系统文件
+Thumbs.db
+Desktop.ini
