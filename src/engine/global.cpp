@@ -1,5 +1,7 @@
 #include "engine/global.h"
 
+#include "engine/extract.h"
+
 namespace aip {
 namespace engine {
 
@@ -22,6 +24,10 @@ int removeAllCommands() { return getDefaultRegister().removeAll(); }
 std::vector<std::string> listCommands() { return getDefaultRegister().list(); }
 bool hasCommand(const std::string& name) { return getDefaultRegister().has(name); }
 void setAllowedCommands(const std::vector<std::string>& cmds) { getDefaultRegister().setAllowedCommands(cmds); }
+
+std::pair<std::vector<std::string>, std::string> extractCommands(const std::string& input) {
+    return ExtractCommands(input);
+}
 
 } // namespace engine
 } // namespace aip

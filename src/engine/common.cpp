@@ -14,7 +14,9 @@ bool isValidToken(const std::string& s, int minLen, int maxLen) {
 }
 
 bool isValidID(const std::string& id) { return isValidToken(id, 2, 32); }
-bool isValidHash(const std::string& hash) { return isValidToken(hash, 4, 32); }
+
+// isValidSentry 与 Go 版 engine.isValidSentry 对齐：2~32 位
+bool isValidSentry(const std::string& sentry) { return isValidToken(sentry, 2, 32); }
 
 } // namespace engine
 } // namespace aip

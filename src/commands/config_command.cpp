@@ -12,7 +12,7 @@ public:
         std::string key = params.getString("key");
         std::string value = params.getString("value");
         if (key.empty()) {
-            auto all = aip::configure::exportAll();
+            auto all = configure::exportAll();
             std::ostringstream oss;
             for (const auto& [k, v] : all) {
                 if (v.type() == typeid(std::string))
@@ -20,8 +20,8 @@ public:
             }
             return engine::Result::success("", oss.str());
         }
-        if (!value.empty()) aip::configure::set(key, std::string(value));
-        return engine::Result::success("", aip::configure::getString(key));
+        if (!value.empty()) configure::set(key, std::string(value));
+        return engine::Result::success("", configure::getString(key));
     }
 };
 

@@ -11,12 +11,12 @@
 namespace aip {
 namespace engine {
 
+struct Result;
+
 // AIP 格式序列化器
 class Marshal {
 public:
     static std::string marshal(const std::any& value);
-    
-private:
     static std::string genHash(int length = 8);
     static void marshalValue(std::ostringstream& buf, const std::any& val);
     static void marshalMap(std::ostringstream& buf, const std::map<std::string, std::any>& m);

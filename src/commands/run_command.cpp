@@ -25,5 +25,4 @@ public:
 };
 
 static struct RunReg { RunReg() { engine::getDefaultRegister().registerCommand("run", std::make_shared<RunCommand>()); } } _run_reg;
-
 } }

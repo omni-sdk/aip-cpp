@@ -1,0 +1,5 @@
+ftp#fa01:
+host:127.0.0.1
+port:21
+user:anonymous
+pass:anonymous

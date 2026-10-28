@@ -20,7 +20,7 @@ std::string Marshal::genHash(int length) {
 bool Marshal::needsSentinel(const std::any& val) {
     if (val.type() == typeid(std::string)) {
         const auto& s = std::any_cast<const std::string&>(val);
-        return s.find('\n') != std::string::npos;
+        return s.find('\n') != std::string::npos || s.find('\r') != std::string::npos;
     }
     return false;
 }
@@ -31,12 +31,22 @@ void Marshal::marshalValue(std::ostringstream& buf, const std::any& val) {
         buf << std::any_cast<const std::string&>(val);
     } else if (val.type() == typeid(int)) {
         buf << std::any_cast<int>(val);
+    } else if (val.type() == typeid(long)) {
+        buf << std::any_cast<long>(val);
+    } else if (val.type() == typeid(long long)) {
+        buf << std::any_cast<long long>(val);
     } else if (val.type() == typeid(double)) {
         buf << std::any_cast<double>(val);
     } else if (val.type() == typeid(bool)) {
         buf << (std::any_cast<bool>(val) ? "true" : "false");
     } else if (val.type() == typeid(const char*)) {
         buf << std::any_cast<const char*>(val);
+    } else if (val.type() == typeid(std::vector<std::string>)) {
+        const auto& v = std::any_cast<const std::vector<std::string>&>(val);
+        for (size_t i = 0; i < v.size(); ++i) {
+            if (i > 0) buf << "\n";
+            buf << v[i];
+        }
     } else {
         buf << "[unknown]";
     }
@@ -63,32 +73,49 @@ void Marshal::marshalMap(std::ostringstream& buf, const std::map<std::string, st
     for (const auto& [k, v] : m) marshalField(buf, k, v);
 }
 
+// 序列化单条 Result，字段顺序与 Go 版 Result 结构一致：
+// cmd(omitempty), id, code, text, data(omitempty), truncated(omitempty), read(omitempty), total(omitempty)
+static void marshalOneResult(std::ostringstream& buf, const Result& r) {
+    if (!r.cmd.empty()) buf << "cmd:" << r.cmd << "\n";
+    buf << "id:" << r.id << "\n";
+    buf << "code:" << r.code << "\n";
+    buf << "text:" << r.text << "\n";
+
+    if (r.data.has_value()) {
+        if (Marshal::needsSentinel(r.data)) {
+            std::string hash = Marshal::genHash();
+            buf << "data@" << hash << ":\n";
+            std::ostringstream content;
+            Marshal::marshalValue(content, r.data);
+            std::string c = content.str();
+            buf << c;
+            if (!c.empty() && c.back() != '\n') buf << "\n";
+            buf << hash << "\n";
+        } else {
+            buf << "data:";
+            Marshal::marshalValue(buf, r.data);
+            buf << "\n";
+        }
+    }
+
+    if (r.truncated) {
+        buf << "truncated:true\n";
+        if (r.read_bytes.has_value()) buf << "read:" << *r.read_bytes << "\n";
+        if (r.total_bytes.has_value()) buf << "total:" << *r.total_bytes << "\n";
+    }
+}
+
 std::string Marshal::marshal(const std::any& value) {
     std::ostringstream buf;
     if (value.type() == typeid(std::vector<Result>)) {
         const auto& results = std::any_cast<const std::vector<Result>&>(value);
-        for (const auto& r : results) {
-            std::map<std::string, std::any> m;
-            m["id"] = r.id;
-            m["code"] = r.code;
-            m["text"] = r.text;
-            if (r.data.has_value()) m["data"] = r.data;
-            if (r.truncated) {
-                m["truncated"] = std::string("true");
-                if (r.read_bytes) m["read"] = *r.read_bytes;
-                if (r.total_bytes) m["total"] = *r.total_bytes;
-            }
-            marshalMap(buf, m);
-            buf << "\n";
+        for (size_t i = 0; i < results.size(); ++i) {
+            if (i > 0) buf << "\n";
+            marshalOneResult(buf, results[i]);
         }
     } else if (value.type() == typeid(Result)) {
         const auto& r = std::any_cast<const Result&>(value);
-        std::map<std::string, std::any> m;
-        m["id"] = r.id;
-        m["code"] = r.code;
-        m["text"] = r.text;
-        if (r.data.has_value()) m["data"] = r.data;
-        marshalMap(buf, m);
+        marshalOneResult(buf, r);
     } else {
         marshalValue(buf, value);
     }

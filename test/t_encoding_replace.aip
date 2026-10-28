@@ -1,0 +1,8 @@
+replace#t6:./enc_gbk.txt
+encoding:gbk
+raw@sqr3:
+ABC
+sqr3
+new@sqn3:
+XYZ
+sqn3

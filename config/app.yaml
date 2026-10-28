@@ -1,13 +1,34 @@
+# ============================================================
+# AIP 运行时配置文件
+# 路径: config/app.yaml
+# ============================================================
+
+# -------- 工作区与数据存储 --------
 workspace: ./workspace
-knowledge: ./knowledge
+doc: ./knowledge
 task: ./task
+
+# -------- 执行模式 --------
 mode: multi
 on_error: continue
-log_dir: ./logs
+
+# -------- 日志 --------
 log_level: info
 log_stdout: false
 log_file: true
-max_limit: 20000
+log_dir: ./logs
+
+# -------- 返回结果大小限制 --------
+max_limit: 28000
+
+# -------- 输出格式 --------
 output_format: aip
+
+# -------- WebSocket 心跳 --------
 heartbeat: 30
+
+# -------- execute 指令日志管理 --------
 execute_log_max_files: 100
+
+# -------- 回收站对象数量上限；0 表示永久删除 --------
+trash_limit: 50

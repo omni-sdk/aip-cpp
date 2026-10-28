@@ -10,7 +10,7 @@ namespace engine {
 // 公用工具函数
 bool isValidToken(const std::string& s, int minLen, int maxLen);
 bool isValidID(const std::string& id);
-bool isValidHash(const std::string& hash);
+bool isValidSentry(const std::string& sentry);
 
 // 基础编码支持声明
 std::string decodeBytes(const std::string& raw, const std::string& encoding);

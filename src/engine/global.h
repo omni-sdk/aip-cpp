@@ -2,7 +2,9 @@
 
 #include <memory>
 #include <string>
+#include <utility>
 #include <vector>
+
 #include "register.h"
 #include "executor.h"
 #include "result.h"
@@ -23,6 +25,9 @@ int removeAllCommands();
 std::vector<std::string> listCommands();
 bool hasCommand(const std::string& name);
 void setAllowedCommands(const std::vector<std::string>& cmds);
+
+// 从任意文本中提取 AIP 指令，返回指令列表与剩余文本。
+std::pair<std::vector<std::string>, std::string> extractCommands(const std::string& input);
 
 } // namespace engine
 } // namespace aip

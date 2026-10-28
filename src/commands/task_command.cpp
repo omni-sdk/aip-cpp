@@ -2,7 +2,6 @@
 #include "engine/result.h"
 #include <string>
 #include <map>
-#include <vector>
 #include <sstream>
 
 namespace aip {
@@ -16,24 +15,22 @@ public:
         std::string detail = params.getString("detail");
         std::string status = params.getString("status");
 
-        if (name.empty() && action.empty()) {
-            std::ostringstream oss;
-            for (const auto& [k, v] : tasks_) oss << k << ":" << v << "\n";
-            return engine::Result::success("", oss.str());
-        }
-
         if (!name.empty()) {
             tasks_[name] = status.empty() ? "wait" : status;
             return engine::Result::success("", name + " created");
         }
 
         if (!action.empty()) {
-            // destroy、read 等
             tasks_.erase(action);
             return engine::Result::success("", action + " destroyed");
         }
 
-        return engine::Result::success("", "task: ok");
+        // 列表
+        std::ostringstream oss;
+        for (const auto& [k, v] : tasks_) oss << k << ":" << v << "\n";
+        std::string s = oss.str();
+        if (!s.empty()) s.pop_back();
+        return engine::Result::success("", s);
     }
 
 private:
@@ -43,5 +40,4 @@ private:
 std::map<std::string, std::string> TaskCommand::tasks_;
 
 static struct TaskReg { TaskReg() { engine::getDefaultRegister().registerCommand("task", std::make_shared<TaskCommand>()); } } _task_reg;
-
 } }

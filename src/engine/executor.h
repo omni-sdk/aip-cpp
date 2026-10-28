@@ -20,6 +20,7 @@ private:
     Register* reg_;
 
     Result executeOneCommand(const std::string& cmdName, const std::string& id, const Params& params);
+    Result executeQuery(const std::string& cmdName, const std::string& id);
     void appendSkippedResults(std::vector<Result>& results, const std::vector<std::string>& lines, int startIdx);
 };
 

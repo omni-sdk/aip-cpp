@@ -1,0 +1,8 @@
+replace#t5:./t_insert.txt
+span:1,2
+raw@sqr2:
+L1
+sqr2
+new@sqn2:
+L1_SPAN
+sqn2

@@ -1,0 +1,6 @@
+when#wh01@swh1:
+uname#c1:
+swh1
+if:[c1.code]==20
+then:uname#c2:
+else:uname#c3:

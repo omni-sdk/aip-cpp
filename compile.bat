@@ -4,6 +4,7 @@ echo Compiling AIP C++ FULL test...
 g++ -std=c++17 -I./src ^
     ./test/test_full.cpp ^
     ./src/engine/common.cpp ^
+    ./src/engine/inspect.cpp ^
     ./src/engine/executor.cpp ^
     ./src/engine/global.cpp ^
     ./src/engine/marshal.cpp ^
@@ -12,6 +13,9 @@ g++ -std=c++17 -I./src ^
     ./src/engine/result.cpp ^
     ./src/engine/truncate.cpp ^
     ./src/engine/workspace.cpp ^
+    ./src/engine/monitor.cpp ^
+    ./src/engine/filter.cpp ^
+    ./src/engine/extract.cpp ^
     ./src/commands/make_command.cpp ^
     ./src/commands/read_command.cpp ^
     ./src/commands/write_command.cpp ^
@@ -30,8 +34,6 @@ g++ -std=c++17 -I./src ^
     ./src/commands/regex_command.cpp ^
     ./src/commands/length_command.cpp ^
     ./src/commands/uname_command.cpp ^
-    ./src/commands/config_command.cpp ^
-    ./src/commands/workspace_command.cpp ^
     ./src/commands/chmod_command.cpp ^
     ./src/commands/chown_command.cpp ^
     ./src/commands/execute_command.cpp ^

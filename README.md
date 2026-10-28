@@ -1,180 +1,131 @@
 # AIP-CPP
 
-[AIP](https://gitee.com/omni-kit/aip) (Agent Interaction Protocol) 的 C++ 实现，完整移植 Go 版 AIP 核心引擎及全部 27 条指令。
+[AIP](https://gitee.com/omni-kit/aip) (Agent Interaction Protocol) 的 C++17 实现，与 Go 版引擎和指令行为对齐。
 
-## 项目简介
+## 与 Go 版对齐情况
 
-AIP-CPP 是一个标准化、可扩展的 AI 代理交互协议引擎的 C++ 实现。它定义了统一的操作指令文本格式，使 AI 模型能够通过结构化的文本命令执行文件管理、系统调用、网络请求、知识库操作等任务。
+| 维度 | 状态 |
+|------|------|
+| 协议解析（指令头、id/sentry 校验、`cmd#id?` 查询、命名空间） | 已对齐 |
+| 结果结构（cmd/id/code/text/data、truncated/read/total、Simplex） | 已对齐 |
+| 序列化（key:value、多行哨兵、omitempty） | 已对齐 |
+| 出口截断（UTF-8 安全截断） | 已对齐 |
+| 状态监听（Monitor）、过滤器（Filter）、指令提取（ExtractCommands） | 已对齐 |
+| 路径解析（workspace 基准、绝对路径、越界保护） | 已对齐 |
+| 编码（UTF-8/UTF-16/UTF-16LE/BE/GBK/GB2312/GB18030/Big5） | 已对齐（Windows 代码页实现） |
+| 文件指令（make/read/write/delete/append/copy/move/rename/list/tree/stat/find/replace/insert） | 已对齐 |
+| 压缩（zip/unzip，支持 zip 与 tar） | 自实现，store 模式 |
+| 执行（execute / terminal 双实现，超时、异步、日志、进程树终止） | 已对齐 |
+| fetch（8 种提取模式、断点续传下载、代理、自定义头） | 已对齐（WinHTTP） |
+| doc / task / daemon / when / run / regex / length / pipe | 已对齐 |
+| say / version / help | 已对齐 |
+| config / workspace 指令 | 按需求不实现 |
 
-## 项目结构
+## 指令清单（38 条）
+
+**文件系统**：make read write delete copy move rename list tree stat find replace insert zip unzip
+
+**系统执行**：execute terminal daemon uname chmod chown power
+
+**网络**：fetch ftp ssh
+
+**数据处理**：pipe regex length when run
+
+**管理**：doc（别名 knowledge） task
+
+**协议**：say version help
+
+## 目录结构
 
 ```
 aip-cpp/
 ├── src/
-│   ├── engine/          ← 核心引擎 (9个头文件 + 9个实现)
-│   │   ├── common.h/cpp       - 工具函数 (ID/Hash校验)
-│   │   ├── executor.h/cpp     - 指令执行器
-│   │   ├── global.h/cpp       - 全局单例 (Meyer's Singleton)
-│   │   ├── marshal.h/cpp      - AIP格式序列化器
-│   │   ├── params.h/cpp       - 参数解析 (支持哨兵块)
-│   │   ├── register.h/cpp     - 指令注册与白名单
-│   │   ├── result.h/cpp       - 统一结果结构
-│   │   ├── truncate.h/cpp     - 结果截断管控
-│   │   └── workspace.h/cpp    - 工作区路径管理
-│   │
-│   ├── commands/         ← 27条指令实现
-│   │   ├── make_command.cpp       - 创建文件/目录
-│   │   ├── read_command.cpp       - 读取文件
-│   │   ├── write_command.cpp      - 写入文件
-│   │   ├── delete_command.cpp     - 删除文件/目录
-│   │   ├── list_command.cpp       - 列出目录
-│   │   ├── append_command.cpp     - 追加内容
-│   │   ├── copy_command.cpp       - 复制文件/目录
-│   │   ├── move_command.cpp       - 移动文件/目录
-│   │   ├── rename_command.cpp     - 重命名
-│   │   ├── stat_command.cpp       - 文件元信息
-│   │   ├── tree_command.cpp       - 目录树
-│   │   ├── insert_command.cpp     - 插入内容
-│   │   ├── find_command.cpp       - 查找文件
-│   │   ├── replace_command.cpp    - 替换内容
-│   │   ├── pipe_command.cpp       - 管道保存
-│   │   ├── regex_command.cpp      - 正则匹配
-│   │   ├── length_command.cpp     - 计算长度
-│   │   ├── uname_command.cpp      - 系统信息
-│   │   ├── config_command.cpp     - 配置管理
-│   │   ├── workspace_command.cpp  - 工作区管理
-│   │   ├── chmod_command.cpp      - 文件权限
-│   │   ├── chown_command.cpp      - 文件归属
-│   │   ├── execute_command.cpp    - 执行系统命令
-│   │   ├── terminal_command.cpp   - 终端执行
-│   │   ├── daemon_command.cpp     - 后台进程管理
-│   │   ├── when_command.cpp       - 条件执行
-│   │   ├── run_command.cpp        - 运行指令文件
-│   │   ├── fetch_command.cpp      - HTTP请求
-│   │   ├── ftp_command.cpp        - FTP远程管理
-│   │   ├── ssh_command.cpp        - SSH远程管理
-│   │   ├── task_command.cpp       - 任务管理
-│   │   ├── knowledge_command.cpp  - 知识库管理
-│   │   ├── zip_command.cpp        - 压缩
-│   │   ├── unzip_command.cpp      - 解压
-│   │   └── sys_power_command.cpp  - 系统电源管理
-│   │
-│   ├── configure/         ← 配置管理 (YAML)
-│   │   ├── configure.h
-│   │   └── configure.cpp
-│   │
-│   └── logger/            ← 日志系统
-│       ├── logger.h
-│       └── logger.cpp
-│
-├── config/
-│   └── app.yaml           ← 运行时配置
-│
+│   ├── engine/       核心引擎
+│   │   ├── common / inspect / register / params / result
+│   │   ├── executor / global / monitor / filter / extract
+│   │   ├── marshal / truncate / workspace / encoding
+│   ├── commands/     38 条指令实现
+│   ├── configure/    YAML 配置
+│   ├── logger/       按小时切割日志
+│   ├── cmd/          aip.cpp（CLI 入口）
+│   └── server/       aip_ws.cpp（WebSocket 服务）
+├── config/app.yaml
 ├── test/
-│   ├── test_full.cpp      ← 完整功能测试 (45项)
-│   ├── test_stress.cpp    ← 压力测试 (10大类)
-│   └── test_aip.exe       ← 编译产物
-│
-├── CMakeLists.txt         ← CMake构建配置
-├── compile.bat            ← 一键编译+测试脚本
-└── README.md              ← 项目说明
+│   ├── test_suite.cpp   128 项多维度测试
+│   └── build_test.bat
+├── build_aip.bat
+├── build_ws.bat
+├── compile.bat
+└── CMakeLists.txt
 ```
 
-## 快速开始
+## 编译
 
-### 环境要求
-- C++17 编译器 (MinGW-w64 / GCC 7+ / MSVC 2019+)
-- 可选：yaml-cpp (配置文件解析，内建简易解析器可替代)
-
-### 编译
 ```bash
-# Windows (MinGW)
-cd aip-cpp
-.\compile.bat
+# CLI 工具
+build_aip.bat
 
-# 或手动编译
-g++ -std=c++17 -I./src \
-    ./test/test_full.cpp \
-    ./src/engine/*.cpp \
-    ./src/commands/*.cpp \
-    ./src/configure/*.cpp \
-    ./src/logger/*.cpp \
-    -o ./test/test_aip.exe
+# WebSocket 服务
+build_ws.bat
+
+# 测试套件
+cd test && build_test.bat
 ```
 
-### 运行测试
+依赖：MinGW-w64 g++ 16+（或 MSVC 2019+），Windows 链接 `winhttp`、`ws2_32`。
+
+## 测试
+
 ```bash
-# 功能测试 (45项)
-.\test\test_aip.exe
-
-# 压力测试 (10大类)
-.\stress.bat
+cd test
+build_test.bat
+test_suite.exe
 ```
 
-## AIP 指令格式
+覆盖 9 大类共 128 项：
 
-所有指令遵循统一格式：`namespace.command#id:主参数`
+| 类别 | 项数 | 说明 |
+|------|------|------|
+| A 协议解析层 | 15 | 指令头、id/sentry 校验、查询语法、命名空间、白名单、提取、单工 |
+| B 编码层 | 9 | 7 种编码写入再读回、UTF-16 BOM、不支持编码报错 |
+| C 文件指令 | 49 | make/read/write/append/insert/replace/copy/move/rename/list/tree/stat/find/zip/unzip/delete |
+| D 文本处理 | 10 | pipe/regex/length/when（含 && || != ==*）/run |
+| E 执行指令 | 10 | execute/terminal 正常、非零退出、超时、异步、无效目录 |
+| F 系统与管理 | 20 | uname/version/help/power/daemon/doc/task/chmod |
+| G 序列化与截断 | 6 | 单行/多行/空 cmd、超限截断、UTF-8 安全 |
+| H 配置与路径 | 8 | workspace 绝对路径、越界保护、workdir 解析、配置读取 |
+| I 回归用例 | 9 | mode/on_error 组合、非指令行、空输入、全指令注册、config/workspace 不注册 |
 
-### 单行参数
+当前结果：**128 / 128 通过，通过率 100%**。
+
+## 指令格式
+
 ```
-make#m1:./test.txt
-text@hash:
-content
-hash
+command#id:主参数
+param:单行参数
+param@sentry:
+多行参数
+sentry
 ```
 
-### 指令返回格式
+查询指令说明：`command#id?`
+
+返回格式：
+
 ```
-id:m1
-code:20
-text:success
-data:./test.txt
+cmd:指令名
+id:事务编号
+code:状态码
+text:提示文本
+data:结果
 ```
 
-状态码：`20` 成功，`21` 截断，`40~49` 客户端错误，`50~59` 服务端异常
-
-## 核心特性
-
-| 特性 | 描述 |
-|------|------|
-| 统一指令协议 | 所有操作通过 `command#id:参数` 标准格式 |
-| 跨平台 | Windows / Linux 双平台支持 |
-| 28条内置指令 | 文件系统、系统执行、网络请求、知识库等 |
-| 多行哨兵块 | 支持多行参数内容的安全解析 |
-| 结果截断 | 自动控制输出大小，防止溢出 |
-| 白名单机制 | 可限制允许执行的指令集 |
-| 并发安全 | 使用互斥锁保护共享状态 |
-| 单例引擎 | Meyer's Singleton 确保全局唯一实例 |
-
-## 与 Go 版对比
-
-| | AIP (Go) | AIP-CPP |
-|------|----------|---------|
-| 语言 | Go 1.26+ | C++17 |
-| 指令数量 | 28条 | 27条 (无chat) |
-| 编码支持 | UTF-8/16/GBK/Big5 | UTF-8 |
-| WebSocket | 内置 | 待实现 |
-| 配置格式 | YAML | YAML/简易解析器 |
-| 编译产物 | 单一exe | 单一exe |
-
-## 开发指南
-
-### 添加新指令
-1. 在 `src/commands/` 创建 `new_command.cpp`
-2. 继承 `engine::Command` 并实现 `execute()`
-3. 在静态注册器中注册：`engine::getDefaultRegister().registerCommand("name", ...)`
-4. 更新 `compile.bat` 加入源文件
-
-### 代码规范
-- C++17 标准，不使用非标扩展
-- 每个命令文件自包含，互不依赖
-- 使用命名空间隔离：`aip::engine`, `aip::commands`
-- 错误码严格遵循 AIP 状态码体系
+状态码：`20` 成功、`21` 截断、`40` 客户端错误、`41` 指令未找到、`42` 资源不存在、`45` 白名单拦截、`50` 超时、`52` 外部程序失败。
 
 ## 许可证
 
-本项目基于 [MIT License](LICENSE) 开源。
+MIT License
 
-## 仓库地址
+## 仓库
 
 https://gitee.com/omni-kit/aip-cpp.git

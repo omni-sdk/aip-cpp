@@ -52,13 +52,23 @@ private:
     std::map<std::string, bool> allowedCommands_;  // 空表示允许所有
 };
 
-// 解析器辅助函数
+// 判断一行文本是否为合法指令头部
 bool isCommandHeader(const std::string& line);
+
+// 判断一行是否为查询语法（cmd#id?），即末尾为 ? 且无 : 或 @。
+bool isQueryHeader(const std::string& line);
+
+// 解析指令头部，返回指令名、事务ID、主路径（或主哨兵sentry）。
+// 查询语法 cmd#id? 时，mainPath 与 mainHash 均为空。
+// 判断顺序：先看 : 和 @，都没有才轮到 ?（避免主参数里的 ? 被误判为查询）。
 bool parseHeader(const std::string& line, std::string& cmdName, std::string& id,
                  std::string& mainPath, std::string& mainHash);
 
 // 解析单条指令的参数
 Params parseOneCommand(const std::vector<std::string>& lines, int start, int& nextIdx);
+
+// 去掉命令名中的命名空间前缀，仅保留最后一段。
+std::string stripNamespace(const std::string& cmdRaw);
 
 } // namespace engine
 } // namespace aip
