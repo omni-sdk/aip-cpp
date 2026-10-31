@@ -24,8 +24,8 @@ max_limit: 28000
 # -------- 输出格式 --------
 output_format: aip
 
-# -------- WebSocket 心跳 --------
-heartbeat: 30
+# -------- WebSocket 心跳（0 表示关闭心跳） --------
+heartbeat: 0
 
 # -------- execute 指令日志管理 --------
 execute_log_max_files: 100

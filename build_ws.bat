@@ -61,6 +61,7 @@ g++ -std=c++17 -I./src ^
     ./src/commands/fetch_html_parser.cpp ^
     ./src/commands/fetch_extract.cpp ^
     ./src/commands/ftp_command.cpp ^
+    ./src/commands/ftp_client.cpp ^
     ./src/commands/ssh_command.cpp ^
     ./src/commands/task_command.cpp ^
     ./src/commands/knowledge_command.cpp ^
