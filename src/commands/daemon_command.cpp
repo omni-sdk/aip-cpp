@@ -116,7 +116,7 @@ daemon
 id:参考id规则
 sentry:参考sentry规则
 主参数:操作类型[list|start|kill|kill-all|status]
-at:可选，进程启动工作目录，基于workspace解析
+cwd:可选，进程启动工作目录，基于workspace解析
 cmd:可选，后台执行命令
 pid:可选，单个目标进程ID
 pids:可选，多个进程ID，逗号分隔
@@ -127,7 +127,7 @@ daemon#rt8s5a:list
 
 - # 启动后台进程
 daemon#rt8s5a:start
-at:./demo4
+cwd:./demo4
 cmd:go run main.go
 
 - # 杀死单个后台进程
@@ -177,9 +177,10 @@ private:
         std::string cmdStr = params.getString("cmd");
         if (cmdStr.empty()) return engine::Result::error("", "daemon: missing cmd to run");
 
+        // 参数 cwd：进程启动工作目录，基于 workspace 解析
         std::string workDir = engine::workspaceDir();
-        std::string at = params.getString("at");
-        if (!at.empty()) workDir = engine::resolvePath(at);
+        std::string cwd = params.getString("cwd");
+        if (!cwd.empty()) workDir = engine::resolveWorkdirPath(cwd);
 
 #ifdef _WIN32
         std::string fullCmd = "cmd /c " + cmdStr;

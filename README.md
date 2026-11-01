@@ -17,6 +17,7 @@
 | 文件指令（make/read/write/delete/append/copy/move/rename/list/tree/stat/find/replace/insert） | 已对齐 |
 | 压缩（zip/unzip，支持 zip 与 tar，store 模式） | 自实现，无外部依赖 |
 | 执行（execute / terminal 双实现，超时、异步、日志、进程树终止） | 已对齐 |
+| 执行目录参数（execute / terminal / daemon 统一为 `cwd`） | 已对齐 |
 | fetch（8 种提取模式、断点续传下载、代理、自定义头） | 已对齐（WinHTTP） |
 | FTP（真实协议客户端，PASV 数据连接，list/nlst/cwd/pwd/cdup/retr/stor/dele/rename） | 已对齐 |
 | SSH（会话式，cmd/get/put/rm/rename，通过外部 ssh/scp） | 已对齐 |
@@ -213,10 +214,24 @@ data:结果
 | 命令调度层 | 无 Go 版 `ws.exe` 的 SQLite 持久队列与热部署，aip_ws 直接内置引擎执行 |
 | ssh | 通过外部 ssh/scp 命令完成，不内置 SSH 协议栈 |
 
-## 许可证
-
-MIT License
-
 ## 仓库
 
 https://gitee.com/omni-kit/aip-cpp.git
+
+---
+
+## 作者
+
+| 项目 | 信息 |
+|------|------|
+| 作者 | Shi XIngyue |
+| Gitee | [omni-kit](https://gitee.com/omni-kit) |
+| AtomGit | [omni-kit](https://atomgit.com/omni-kit) |
+| 邮箱 | joe_sen@yeah.net |
+| 许可证 | MIT License |
+
+## 许可证
+
+MIT License - 详见 [LICENSE](./LICENSE)
+
+Copyright (c) 2026 Shi XIngyue

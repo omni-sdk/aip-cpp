@@ -54,6 +54,7 @@ g++ -std=c++17 -I./src ^
     ./src/commands/fetch_html_parser.cpp ^
     ./src/commands/fetch_extract.cpp ^
     ./src/commands/ftp_command.cpp ^
+    ./src/commands/ftp_client.cpp ^
     ./src/commands/ssh_command.cpp ^
     ./src/commands/task_command.cpp ^
     ./src/commands/knowledge_command.cpp ^
@@ -67,7 +68,7 @@ g++ -std=c++17 -I./src ^
     ./src/commands/help_command.cpp ^
     ./src/configure/configure.cpp ^
     ./src/logger/logger.cpp ^
-    -lwinhttp -o ./test/test_suite.exe
+    -lwinhttp -lws2_32 -o ./test/test_suite.exe
 if %ERRORLEVEL% EQU 0 (
     echo Build succeeded: test_suite.exe
 ) else (

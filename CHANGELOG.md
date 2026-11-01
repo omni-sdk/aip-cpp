@@ -1,5 +1,20 @@
 # 更新日志
 
+## v1.3.1 — 2026-11-01
+
+### 破坏性变更
+
+- `execute`、`terminal`、`daemon` 三个指令的参数 `at` 更名为 `cwd`
+  - 对齐 Go 版 `params.Get("cwd")`
+  - `daemon start` 的 `cwd` 改用 `resolveWorkdirPath` 解析，与 execute/terminal 一致
+  - 旧参数 `at` 不再识别；`ftp` 的 `cwd` 是 FTP 远程目录，语义不同，不受影响
+
+### 测试
+
+- 主测试套件新增 E1-7：验证 `cwd` 参数生效（在指定目录执行 `cd`，输出应包含该目录）
+- E1-6 校验文案改为 `cwd not found`
+- 测试用例中的 `at:` 全部改为 `cwd:`
+
 ## v1.3.0 — 2026-10-31
 
 与 Go 版 AIP 1.4.6 对齐，补齐服务层。

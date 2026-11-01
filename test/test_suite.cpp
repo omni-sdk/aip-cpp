@@ -400,9 +400,9 @@ static void testExecCommands() {
     check(r.code == "20" && dataOf(r).find("hello_exec") != std::string::npos,
           "E1-1 execute 基本执行", r.code + " " + dataOf(r));
 
-    r = runOne("execute#x02:echo done\nat:./");
+    r = runOne("execute#x02:echo done\ncwd:./");
     check(r.code == "20" && dataOf(r).find("done") != std::string::npos,
-          "E1-2 execute 指定 at", r.code);
+          "E1-2 execute 指定 cwd", r.code);
 
     r = runOne("execute#x03:exit 1");
     check(r.code == "52", "E1-3 execute 非零退出返回 52", r.code);
@@ -413,9 +413,14 @@ static void testExecCommands() {
     r = runOne("execute#x05:echo async_test\nasync:true");
     check(r.code == "10", "E1-5 execute 异步返回 10", r.code);
 
-    r = runOne("execute#x06:echo x\nat:./not_exist_dir");
-    check(r.code == "40" && r.text.find("not found") != std::string::npos,
-          "E1-6 execute 无效 at 返回 40", r.code);
+    r = runOne("execute#x06:echo x\ncwd:./not_exist_dir");
+    check(r.code == "40" && r.text.find("cwd not found") != std::string::npos,
+          "E1-6 execute 无效 cwd 返回 40", r.code);
+
+    // cwd 生效验证：在不同目录执行，输出应为该目录路径
+    r = runOne("execute#x06a:cd\ncwd:./tf");
+    check(r.code == "20" && dataOf(r).find("tf") != std::string::npos,
+          "E1-7 execute cwd 参数生效", r.code + " " + dataOf(r));
 
     r = runOne("terminal#x07:echo hello_term");
     check(r.code == "20" && dataOf(r).find("hello_term") != std::string::npos,
@@ -453,7 +458,7 @@ static void testSystemCommands() {
     r = runOne("daemon#s05:list");
     check(r.code == "20", "F3-1 daemon list", r.code);
 
-    r = runOne("daemon#s06:start\ncmd:ping -n 10 127.0.0.1");
+    r = runOne("daemon#s06:start\ncwd:./\ncmd:ping -n 10 127.0.0.1");
     check(r.code == "20" && dataOf(r).find("PID:") != std::string::npos,
           "F3-2 daemon start 返回 PID 行", dataOf(r));
 
@@ -687,7 +692,25 @@ static void testRegression() {
     check(!aip::engine::hasCommand("workspace"), "I1-9 workspace 指令未注册（按需求）");
 }
 
-int main() {
+int main(int argc, char* argv[]) {
+    // 与 aip.exe 行为一致：若可执行文件同级目录存在 config/app.yaml，则切换过去，
+    // 避免从其他工作目录启动时读不到配置而回退到默认值。
+    {
+        namespace fsx = std::filesystem;
+        try {
+            fsx::path exePath = fsx::absolute(fsx::path(argv[0])).parent_path();
+            // test_suite.exe 位于 test/ 下，config 在其上级目录
+            fsx::path candidates[] = {exePath, exePath.parent_path()};
+            for (const auto& base : candidates) {
+                if (fsx::exists(base / "config" / "app.yaml")) {
+                    fsx::current_path(base);
+                    break;
+                }
+            }
+        } catch (...) {
+        }
+    }
+
     if (!aip::configure::load("config")) {
         std::cerr << "config load failed\n";
         return 1;

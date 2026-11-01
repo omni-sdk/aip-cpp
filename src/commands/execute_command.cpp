@@ -6,6 +6,8 @@
 #include "commands/execute_log.h"
 
 #include <chrono>
+#include <cstdio>
+#include <ctime>
 #include <filesystem>
 #include <string>
 #include <thread>
@@ -65,15 +67,16 @@ public:
         std::string cmdStr = params.mainParam;
         if (cmdStr.empty()) return engine::Result::error("", "execute: missing command");
 
-        std::string relWorkDir = trimQuotes(params.getString("at"));
-        if (relWorkDir.empty()) relWorkDir = ".";
-        std::string workDir = engine::resolveWorkdirPath(relWorkDir);
+        // 参数 cwd：命令执行目录，基于 workspace 解析，默认 .
+        std::string relCwd = trimQuotes(params.getString("cwd"));
+        if (relCwd.empty()) relCwd = ".";
+        std::string workDir = engine::resolveWorkdirPath(relCwd);
 
         {
             std::error_code ec;
             if (!fs::exists(workDir, ec) || !fs::is_directory(workDir, ec)) {
                 return engine::Result::error(
-                    "", "execute: at not found or not a directory: " + relWorkDir);
+                    "", "execute: cwd not found or not a directory: " + relCwd);
             }
         }
 
@@ -93,7 +96,7 @@ execute
 id:参考id规则
 sentry:参考sentry规则
 主参数:待执行命令（可多行）
-at:可选，命令执行目录，基于workspace解析，默认 ./
+cwd:可选，命令执行目录，基于workspace解析，默认 .
 timeout:可选，执行超时，默认30s；支持5ms/10s/1m/1h格式
 encoding:可选，输出编码[utf-8|gbk|gb2312|gb18030|big5]，默认utf-8
 async:可选，true 开启异步执行，默认false
@@ -110,7 +113,7 @@ X7k2p9
 
 - # 指定目录执行
 execute#rt8s5a:go build -o app
-at:./demo
+cwd:./demo
 
 - # 指定超时时间
 execute#rt8s5a:sleep 10 && echo done
@@ -118,7 +121,7 @@ timeout:2s
 
 - # 异步执行
 execute#rt8s5a:go run server.go
-at:./demo
+cwd:./demo
 async:true)";
     }
 
@@ -127,6 +130,7 @@ private:
                            int timeoutMs, const std::string& logRelPath) {
         appendExecuteLog(logRelPath, "# TERM START: " + nowString());
         appendExecuteLog(logRelPath, "# CMD: " + cmd);
+        appendExecuteLog(logRelPath, "# CWD: " + workDir);
         appendExecuteLog(logRelPath, "# ASYNC: false");
 
         PlatformExecResult r = executePlatform(cmd, workDir, timeoutMs);
@@ -161,6 +165,7 @@ private:
                             int timeoutMs, const std::string& logRelPath) {
         appendExecuteLog(logRelPath, "# TERM START: " + nowString());
         appendExecuteLog(logRelPath, "# CMD: " + cmd);
+        appendExecuteLog(logRelPath, "# CWD: " + workDir);
         appendExecuteLog(logRelPath, "# ASYNC: true");
 
         std::thread([cmd, workDir, timeoutMs, logRelPath]() {
@@ -183,7 +188,6 @@ private:
     }
 
     static std::string nowString() {
-        // 简化：使用 chrono 生成秒级时间戳字符串
         auto now = std::chrono::system_clock::now();
         std::time_t t = std::chrono::system_clock::to_time_t(now);
         std::tm tm{};

@@ -6,6 +6,7 @@
 #include "commands/terminal_log.h"
 
 #include <chrono>
+#include <cstdio>
 #include <ctime>
 #include <filesystem>
 #include <string>
@@ -82,15 +83,16 @@ public:
         std::string cmdStr = params.mainParam;
         if (cmdStr.empty()) return engine::Result::error("", "terminal: missing command");
 
-        std::string relWorkDir = trimTermQuotes(params.getString("at"));
-        if (relWorkDir.empty()) relWorkDir = ".";
-        std::string workDir = engine::resolveWorkdirPath(relWorkDir);
+        // 参数 cwd：命令执行目录，基于 workspace 解析，默认 .
+        std::string relCwd = trimTermQuotes(params.getString("cwd"));
+        if (relCwd.empty()) relCwd = ".";
+        std::string workDir = engine::resolveWorkdirPath(relCwd);
 
         {
             std::error_code ec;
             if (!fs::exists(workDir, ec) || !fs::is_directory(workDir, ec)) {
                 return engine::Result::error(
-                    "", "terminal: at not found or not a directory: " + relWorkDir);
+                    "", "terminal: cwd not found or not a directory: " + relCwd);
             }
         }
 
@@ -110,7 +112,7 @@ terminal
 id:参考id规则
 sentry:参考sentry规则
 主参数:待执行命令
-at:可选，命令执行目录，基于workspace解析，默认 ./
+cwd:可选，命令执行目录，基于workspace解析，默认 .
 timeout:可选，执行超时，默认30s；支持5ms/10s/1m/1h格式
 encoding:可选，输出编码[utf-8|gbk|gb2312|gb18030|big5]，默认utf-8
 async:可选，true 开启异步执行，默认false
@@ -121,7 +123,7 @@ terminal#rt8s5a:echo hello
 
 - # 指定目录执行
 terminal#rt8s5a:go build -o app
-at:./demo
+cwd:./demo
 
 - # 指定超时时间
 terminal#rt8s5a:sleep 10 && echo done
@@ -133,6 +135,7 @@ private:
                            int timeoutMs, const std::string& logRelPath) {
         appendTerminalLog(logRelPath, "# TERMINAL START: " + terminalNowString());
         appendTerminalLog(logRelPath, "# CMD: " + cmd);
+        appendTerminalLog(logRelPath, "# CWD: " + workDir);
         appendTerminalLog(logRelPath, "# ASYNC: false");
 
         TerminalExecResult r = terminalExecPlatform(cmd, workDir, timeoutMs);
@@ -168,6 +171,7 @@ private:
                             int timeoutMs, const std::string& logRelPath) {
         appendTerminalLog(logRelPath, "# TERMINAL START: " + terminalNowString());
         appendTerminalLog(logRelPath, "# CMD: " + cmd);
+        appendTerminalLog(logRelPath, "# CWD: " + workDir);
         appendTerminalLog(logRelPath, "# ASYNC: true");
 
         std::thread([cmd, workDir, timeoutMs, logRelPath]() {
