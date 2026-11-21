@@ -3,7 +3,7 @@
 #include <string>
 #include <vector>
 
-namespace aip {
+namespace lep {
 namespace commands {
 
 // HtmlNode 简易 HTML 节点，仅保留提取所需字段。
@@ -31,4 +31,4 @@ HtmlNode parseHtml(const std::string& html);
 std::string unescapeHtml(const std::string& s);
 
 } // namespace commands
-} // namespace aip
+} // namespace lep

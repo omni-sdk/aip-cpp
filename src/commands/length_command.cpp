@@ -5,7 +5,7 @@
 #include <string>
 #include <vector>
 
-namespace aip {
+namespace lep {
 namespace commands {
 
 class LengthCommand : public engine::Command, public engine::MetaProvider {
@@ -54,4 +54,4 @@ static struct LengthRegistrar {
 } _length_reg;
 
 } // namespace commands
-} // namespace aip
+} // namespace lep

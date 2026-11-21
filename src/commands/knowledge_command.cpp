@@ -16,7 +16,7 @@
 
 namespace fs = std::filesystem;
 
-namespace aip {
+namespace lep {
 namespace commands {
 
 struct DocMeta {
@@ -167,7 +167,7 @@ read:./test.md
 
 - # 分段读取
 doc#rt8s5a:
-read:./spec/AIP.md
+read:./spec/LEP.md
 range:1,1000)";
     }
 
@@ -465,4 +465,4 @@ static struct DocRegistrar {
 } _doc_reg;
 
 } // namespace commands
-} // namespace aip
+} // namespace lep

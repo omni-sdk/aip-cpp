@@ -12,7 +12,7 @@
 
 namespace fs = std::filesystem;
 
-namespace aip {
+namespace lep {
 namespace commands {
 
 namespace {
@@ -177,4 +177,4 @@ static struct MakeRegistrar {
 } _make_reg;
 
 } // namespace commands
-} // namespace aip
+} // namespace lep

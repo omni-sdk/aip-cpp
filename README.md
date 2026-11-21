@@ -1,6 +1,6 @@
-# AIP-CPP
+# LEP-CPP
 
-[AIP](https://gitee.com/omni-kit/aip) (Agent Interaction Protocol) 的 C++17 实现，与 Go 版引擎、指令行为、服务层对齐。
+[LEP](https://gitee.com/omni-kit/lep) (Language Execution Protocol) 的 C++17 实现，与 Go 版引擎、指令行为、服务层对齐。
 
 ## 与 Go 版对齐情况
 
@@ -43,7 +43,7 @@
 ## 目录结构
 
 ```
-aip-cpp/
+lep-cpp/
 ├── src/
 │   ├── engine/       核心引擎（14 个模块）
 │   │   ├── common / inspect / register / params / result
@@ -52,8 +52,8 @@ aip-cpp/
 │   ├── commands/     36 条指令实现
 │   ├── configure/    YAML 配置
 │   ├── logger/       按小时切割日志
-│   ├── cmd/          aip.cpp（CLI 入口）
-│   └── server/       aip_ws.cpp（WebSocket 服务）
+│   ├── cmd/          lep.cpp（CLI 入口）
+│   └── server/       lep_ws.cpp（WebSocket 服务）
 │       ├── ws_proto / ws_json / ws_pool
 │       ├── ws_handler（含 StatusBroadcaster）
 │       ├── ws_api（list / send / execute）
@@ -63,8 +63,8 @@ aip-cpp/
 │   ├── test_suite.cpp        128 项多维度测试
 │   ├── build_test.bat
 │   ├── test_ws_client.py     17 项 WebSocket 测试
-│   └── cmd_*.aip             指令样例文件
-├── build_aip.bat
+│   └── cmd_*.lep             指令样例文件
+├── build_lep.bat
 ├── build_ws.bat
 ├── compile.bat
 └── CMakeLists.txt
@@ -74,7 +74,7 @@ aip-cpp/
 
 ```bash
 # CLI 工具
-build_aip.bat
+build_lep.bat
 
 # WebSocket 服务
 build_ws.bat
@@ -113,7 +113,7 @@ test_suite.exe
 
 ```bash
 # 先启动服务
-aip_ws.exe --addr 127.0.0.1:9700
+lep_ws.exe --addr 127.0.0.1:9700
 
 # 再运行客户端测试
 D:\env\Python310\python.exe test\test_ws_client.py
@@ -140,7 +140,7 @@ D:\env\Python310\python.exe test\test_ws_client.py
 | `/ws` | WebSocket | 指令通道，支持 `Sec-WebSocket-Protocol` 作为连接 ID |
 | `/api/list` | GET | 列出当前带 ID 的连接 |
 | `/api/send` | POST | 向指定连接发送消息，body: `{"target":"id","text":"..."}` |
-| `/api/execute` | POST | 执行 AIP 指令，body: `{"content":"..."}`，返回 `{"content":"..."}` |
+| `/api/execute` | POST | 执行 LEP 指令，body: `{"content":"..."}`，返回 `{"content":"..."}` |
 
 ### WebSocket 消息
 
@@ -211,12 +211,12 @@ data:结果
 | zip 压缩方法 | 仅 store（不压缩），不支持 deflate；`format:tar.gz`、`tar.bz2` 返回明确不支持提示 |
 | unzip | 仅解 store 方法的 zip，遇 deflate 返回明确错误 |
 | 编码 | 基于 Win32 代码页实现，非 Windows 平台返回不支持 |
-| 命令调度层 | 无 Go 版 `ws.exe` 的 SQLite 持久队列与热部署，aip_ws 直接内置引擎执行 |
+| 命令调度层 | 无 Go 版 `ws.exe` 的 SQLite 持久队列与热部署，lep_ws 直接内置引擎执行 |
 | ssh | 通过外部 ssh/scp 命令完成，不内置 SSH 协议栈 |
 
 ## 仓库
 
-https://gitee.com/omni-kit/aip-cpp.git
+https://gitee.com/omni-kit/lep-cpp.git
 
 ---
 

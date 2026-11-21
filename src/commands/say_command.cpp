@@ -2,7 +2,7 @@
 #include "engine/metaprovider.h"
 #include "engine/result.h"
 
-namespace aip {
+namespace lep {
 namespace commands {
 
 // say 指令：对"人"的输出通道，内容透传给前端，无实质执行结果。
@@ -41,4 +41,4 @@ static struct SayRegistrar {
 } _say_reg;
 
 } // namespace commands
-} // namespace aip
+} // namespace lep

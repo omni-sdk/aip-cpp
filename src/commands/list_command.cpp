@@ -10,7 +10,7 @@
 
 namespace fs = std::filesystem;
 
-namespace aip {
+namespace lep {
 namespace commands {
 
 class ListCommand : public engine::Command {
@@ -105,4 +105,4 @@ static struct ListRegistrar {
 } _list_reg;
 
 } // namespace commands
-} // namespace aip
+} // namespace lep

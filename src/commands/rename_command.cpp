@@ -5,7 +5,7 @@
 
 namespace fs = std::filesystem;
 
-namespace aip {
+namespace lep {
 namespace commands {
 
 class RenameCommand : public engine::Command {
@@ -42,4 +42,4 @@ static struct RenameRegistrar {
 } _rename_reg;
 
 } // namespace commands
-} // namespace aip
+} // namespace lep

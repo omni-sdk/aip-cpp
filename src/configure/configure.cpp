@@ -4,7 +4,7 @@
 #include <iostream>
 #include <mutex>
 
-namespace aip {
+namespace lep {
 namespace configure {
 
 static std::map<std::string, std::any> store;
@@ -44,7 +44,7 @@ bool load(const std::string& configDir) {
         store["log_level"] = std::string("info");
         store["log_dir"] = std::string("./logs");
         store["max_limit"] = std::string("20000");
-        store["output_format"] = std::string("aip");
+        store["output_format"] = std::string("lep");
         loaded = true;
         return true;
     }
@@ -89,4 +89,4 @@ std::map<std::string, std::any> exportAll() {
 }
 
 } // namespace configure
-} // namespace aip
+} // namespace lep

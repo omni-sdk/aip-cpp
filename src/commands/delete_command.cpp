@@ -12,7 +12,7 @@
 
 namespace fs = std::filesystem;
 
-namespace aip {
+namespace lep {
 namespace commands {
 
 namespace {
@@ -234,4 +234,4 @@ static struct DeleteRegistrar {
 } _delete_reg;
 
 } // namespace commands
-} // namespace aip
+} // namespace lep

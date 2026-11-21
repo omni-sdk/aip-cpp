@@ -15,7 +15,7 @@
 
 namespace fs = std::filesystem;
 
-namespace aip {
+namespace lep {
 namespace commands {
 
 namespace {
@@ -150,7 +150,7 @@ public:
             req.headers = parseHeaderBlock(params.getString("header"));
         }
         if (!hasHeader(req.headers, "user-agent")) {
-            req.headers.emplace_back("User-Agent", "AIP-Fetch/1.0");
+            req.headers.emplace_back("User-Agent", "LEP-Fetch/1.0");
         }
 
         if (params.has("payload")) {
@@ -217,4 +217,4 @@ static struct FetchRegistrar {
 } _fetch_reg;
 
 } // namespace commands
-} // namespace aip
+} // namespace lep

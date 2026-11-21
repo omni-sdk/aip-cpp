@@ -7,7 +7,7 @@
 #include "result.h"
 #include "params.h"
 
-namespace aip {
+namespace lep {
 namespace engine {
 
 // parsedCommand 一条指令的完整解析结果。
@@ -30,4 +30,4 @@ bool parseFullCommand(const std::vector<std::string>& lines, int start,
                       ParsedCommand& pc, Result& err, int& nextIdx);
 
 } // namespace engine
-} // namespace aip
+} // namespace lep

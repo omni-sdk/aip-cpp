@@ -9,7 +9,7 @@
 #include "params.h"
 #include "result.h"
 
-namespace aip {
+namespace lep {
 namespace engine {
 
 // 指令执行接口
@@ -71,4 +71,4 @@ Params parseOneCommand(const std::vector<std::string>& lines, int start, int& ne
 std::string stripNamespace(const std::string& cmdRaw);
 
 } // namespace engine
-} // namespace aip
+} // namespace lep

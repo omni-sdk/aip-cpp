@@ -4,7 +4,7 @@
 #include <string>
 #include <sstream>
 
-namespace aip {
+namespace lep {
 namespace commands {
 
 class ChownCommand : public engine::Command {

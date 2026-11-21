@@ -10,7 +10,7 @@
 #include <sys/utsname.h>
 #endif
 
-namespace aip {
+namespace lep {
 namespace commands {
 
 class UnameCommand : public engine::Command, public engine::MetaProvider {
@@ -62,4 +62,4 @@ static struct UnameReg {
 } _uname_reg;
 
 } // namespace commands
-} // namespace aip
+} // namespace lep

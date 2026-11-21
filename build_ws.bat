@@ -1,8 +1,8 @@
 @echo off
 cd /d "%~dp0"
-echo Compiling AIP WebSocket Server...
+echo Compiling LEP WebSocket Server...
 g++ -std=c++17 -I./src ^
-    ./src/server/aip_ws.cpp ^
+    ./src/server/lep_ws.cpp ^
     ./src/server/ws_json.cpp ^
     ./src/server/ws_proto.cpp ^
     ./src/server/ws_pool.cpp ^
@@ -75,9 +75,9 @@ g++ -std=c++17 -I./src ^
     ./src/commands/help_command.cpp ^
     ./src/configure/configure.cpp ^
     ./src/logger/logger.cpp ^
-    -lws2_32 -lwinhttp -o ./aip_ws.exe
+    -lws2_32 -lwinhttp -o ./lep_ws.exe
 if %ERRORLEVEL% EQU 0 (
-    echo Build succeeded: aip_ws.exe
+    echo Build succeeded: lep_ws.exe
 ) else (
     echo Build failed with error code %ERRORLEVEL%.
 )

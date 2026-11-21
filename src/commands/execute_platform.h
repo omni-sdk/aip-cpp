@@ -2,7 +2,7 @@
 
 #include <string>
 
-namespace aip {
+namespace lep {
 namespace commands {
 
 // 平台执行结果
@@ -25,4 +25,4 @@ PlatformExecResult executePlatform(const std::string& cmd,
 void killProcessTree(int pid);
 
 } // namespace commands
-} // namespace aip
+} // namespace lep

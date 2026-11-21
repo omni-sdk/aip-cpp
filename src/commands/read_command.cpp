@@ -11,7 +11,7 @@
 #include <string>
 #include <vector>
 
-namespace aip {
+namespace lep {
 namespace commands {
 
 namespace {
@@ -325,4 +325,4 @@ static struct ReadRegistrar {
 } _read_reg;
 
 } // namespace commands
-} // namespace aip
+} // namespace lep

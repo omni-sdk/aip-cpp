@@ -2,7 +2,7 @@
 
 #include <string>
 
-namespace aip {
+namespace lep {
 namespace engine {
 
 // MetaProvider 提供指令的使用说明。
@@ -14,4 +14,4 @@ public:
 };
 
 } // namespace engine
-} // namespace aip
+} // namespace lep

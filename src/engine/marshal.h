@@ -8,12 +8,12 @@
 #include <type_traits>
 #include <optional>
 
-namespace aip {
+namespace lep {
 namespace engine {
 
 struct Result;
 
-// AIP 格式序列化器
+// LEP 格式序列化器
 class Marshal {
 public:
     static std::string marshal(const std::any& value);
@@ -27,4 +27,4 @@ public:
 std::string marshal(const std::any& value);
 
 } // namespace engine
-} // namespace aip
+} // namespace lep

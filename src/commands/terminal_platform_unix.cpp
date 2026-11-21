@@ -11,7 +11,7 @@
 #include <string>
 #include <thread>
 
-namespace aip {
+namespace lep {
 namespace commands {
 
 TerminalExecResult terminalExecPlatform(const std::string& cmd,
@@ -102,6 +102,6 @@ void terminalKillProcessTree(int pid) {
 }
 
 } // namespace commands
-} // namespace aip
+} // namespace lep
 
 #endif // !_WIN32

@@ -6,11 +6,11 @@
 
 #include "engine/encoding.h"
 
-namespace aip {
+namespace lep {
 namespace engine {
 
 // 全部实现位于 encoding.cpp，非 Windows 分支返回不支持。
 // 本文件刻意留空，仅为占位与说明。
 
 } // namespace engine
-} // namespace aip
+} // namespace lep

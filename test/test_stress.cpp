@@ -24,10 +24,10 @@ int main() {
     std::string ws = "./stress_workspace";
     fs::remove_all(ws);
     fs::create_directories(ws);
-    aip::configure::set("workspace", ws);
-    aip::configure::set("mode", std::string("multi"));
-    aip::configure::set("on_error", std::string("continue"));
-    aip::engine::setWorkspaceRoot(ws);
+    lep::configure::set("workspace", ws);
+    lep::configure::set("mode", std::string("multi"));
+    lep::configure::set("on_error", std::string("continue"));
+    lep::engine::setWorkspaceRoot(ws);
 
     {
         std::ofstream f(ws + "/test.txt");
@@ -37,26 +37,26 @@ int main() {
     }
 
     std::cout << "\n========== 1. 大文件读写测试 ==========" << std::endl;
-    auto r1 = aip::engine::execute("read#rd01:./test.txt");
+    auto r1 = lep::engine::execute("read#rd01:./test.txt");
     tcheck("读取1000行文件", !r1.empty() && r1[0].code == "20");
 
     std::string bigContent(10 * 1024 * 1024, 'X');
-    auto r2 = aip::engine::execute("make#mkbig:./bigfile.txt\ntext@bh:\n" + bigContent + "\nbh");
+    auto r2 = lep::engine::execute("make#mkbig:./bigfile.txt\ntext@bh:\n" + bigContent + "\nbh");
     tcheck("10MB文件创建", !r2.empty() && r2[0].code == "20");
-    auto r3 = aip::engine::execute("read#rdbig:./bigfile.txt");
+    auto r3 = lep::engine::execute("read#rdbig:./bigfile.txt");
     tcheck("10MB文件读取", !r3.empty() && r3[0].code == "20");
 
     std::cout << "\n========== 2. 批量操作测试 ==========" << std::endl;
     std::ostringstream batchFiles;
     for (int i = 0; i < 100; i++) batchFiles << "./batch" << i << ".txt\n";
-    auto r4 = aip::engine::execute("make#batch:" + batchFiles.str());
+    auto r4 = lep::engine::execute("make#batch:" + batchFiles.str());
     tcheck("批量创建100个文件", !r4.empty() && r4[0].code == "20");
-    auto r5 = aip::engine::execute("list#lsbatch:./");
+    auto r5 = lep::engine::execute("list#lsbatch:./");
     tcheck("列出100+文件", !r5.empty() && r5[0].code == "20");
 
     std::ostringstream delBatch;
     for (int i = 0; i < 100; i++) delBatch << "./batch" << i << ".txt\n";
-    aip::engine::execute("delete#delb:" + delBatch.str());
+    lep::engine::execute("delete#delb:" + delBatch.str());
 
     std::cout << "\n========== 3. 并发压力测试 ==========" << std::endl;
     std::atomic<int> conOK{0};
@@ -65,7 +65,7 @@ int main() {
         threads.emplace_back([&, t]() {
             for (int i = 0; i < 5; i++) {
                 std::string fn = "./cthread_" + std::to_string(t) + "_" + std::to_string(i) + ".txt";
-                auto res = aip::engine::execute("make#t" + std::to_string(t) + "_" + std::to_string(i) + ":" + fn);
+                auto res = lep::engine::execute("make#t" + std::to_string(t) + "_" + std::to_string(i) + ":" + fn);
                 if (!res.empty() && res[0].code == "20") conOK++;
             }
         });
@@ -77,10 +77,10 @@ int main() {
     for (int t = 0; t < 40; t++)
         for (int i = 0; i < 5; i++)
             cleanCon << "./cthread_" << t << "_" << i << ".txt\n";
-    aip::engine::execute("delete#clconc:" + cleanCon.str());
+    lep::engine::execute("delete#clconc:" + cleanCon.str());
 
     std::cout << "\n========== 4. 指令链测试 ==========" << std::endl;
-    auto chain = aip::engine::execute(
+    auto chain = lep::engine::execute(
         "make#c1:./chain.txt\ntext@ct:\nfirst\nct\n"
         "append#c2:./chain.txt\ntext@ca:\nsecond\nca\n"
         "read#c3:./chain.txt\n"
@@ -92,8 +92,8 @@ int main() {
 
     std::cout << "\n========== 5. 数据完整性测试 ==========" << std::endl;
     std::string testStr = "IntegrityCheck_" + std::to_string(std::time(nullptr));
-    aip::engine::execute("make#int1:./integrity.txt\ntext@it:\n" + testStr + "\nit");
-    auto rdBack = aip::engine::execute("read#int2:./integrity.txt");
+    lep::engine::execute("make#int1:./integrity.txt\ntext@it:\n" + testStr + "\nit");
+    auto rdBack = lep::engine::execute("read#int2:./integrity.txt");
     std::string rdStr;
     if (!rdBack.empty() && rdBack[0].data.has_value() && rdBack[0].data.type() == typeid(std::string))
         rdStr = std::any_cast<std::string>(rdBack[0].data);
@@ -101,29 +101,29 @@ int main() {
 
     std::cout << "\n========== 6. UTF-8多语言测试 ==========" << std::endl;
     std::string utf8 = "你好世界\n日本語テスト\n한국어\n🌍✨\näöüß";
-    aip::engine::execute("make#u1:./utf8.txt\ntext@u8:\n" + utf8 + "\nu8");
-    auto uRead = aip::engine::execute("read#u2:./utf8.txt");
+    lep::engine::execute("make#u1:./utf8.txt\ntext@u8:\n" + utf8 + "\nu8");
+    auto uRead = lep::engine::execute("read#u2:./utf8.txt");
     std::string uStr;
     if (!uRead.empty() && uRead[0].data.has_value() && uRead[0].data.type() == typeid(std::string))
         uStr = std::any_cast<std::string>(uRead[0].data);
     tcheck("UTF-8多语言", uStr == utf8);
 
     std::cout << "\n========== 7. 深目录测试 ==========" << std::endl;
-    aip::engine::execute("make#deep:./a/b/c/d/e/f/g/h/i/j/k/");
-    auto treeRes = aip::engine::execute("tree#tree:./a");
+    lep::engine::execute("make#deep:./a/b/c/d/e/f/g/h/i/j/k/");
+    auto treeRes = lep::engine::execute("tree#tree:./a");
     tcheck("深度嵌套目录", !treeRes.empty() && treeRes[0].code == "20");
 
     std::cout << "\n========== 8. 查找替换测试 ==========" << std::endl;
-    aip::engine::execute("make#fnd1:./finddir/");
-    aip::engine::execute("make#fnd2:./finddir/a.txt\ntext@fa:\napple banana\nfnd2");
-    aip::engine::execute("make#fnd3:./finddir/b.txt\ntext@fb:\ncherry apple\nfnd3");
-    auto findRes = aip::engine::execute("find#fnd:./finddir\ntext:apple");
+    lep::engine::execute("make#fnd1:./finddir/");
+    lep::engine::execute("make#fnd2:./finddir/a.txt\ntext@fa:\napple banana\nfnd2");
+    lep::engine::execute("make#fnd3:./finddir/b.txt\ntext@fb:\ncherry apple\nfnd3");
+    auto findRes = lep::engine::execute("find#fnd:./finddir\ntext:apple");
     tcheck("递归查找文本", !findRes.empty() && findRes[0].code == "20");
-    auto replRes = aip::engine::execute("replace#rpl:./finddir\nraw@ra:\napple\nra\nnew@rn:\nMANGO\nrn");
+    auto replRes = lep::engine::execute("replace#rpl:./finddir\nraw@ra:\napple\nra\nnew@rn:\nMANGO\nrn");
     tcheck("递归替换文本", !replRes.empty() && replRes[0].code == "20");
 
     std::cout << "\n========== 9. 错误恢复测试 ==========" << std::endl;
-    auto recovery = aip::engine::execute(
+    auto recovery = lep::engine::execute(
         "read#err_a:./nonexistent.txt\n"
         "list#err_b:./\n"
         "make#err_c:./after_error.txt\n"
@@ -137,7 +137,7 @@ int main() {
     std::cout << "\n========== 10. 性能基准测试 ==========" << std::endl;
     auto start = std::chrono::high_resolution_clock::now();
     for (int i = 0; i < 500; i++) {
-        aip::engine::execute("list#perf" + std::to_string(i) + ":./");
+        lep::engine::execute("list#perf" + std::to_string(i) + ":./");
     }
     auto end = std::chrono::high_resolution_clock::now();
     auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();

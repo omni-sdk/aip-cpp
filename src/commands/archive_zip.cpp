@@ -7,7 +7,7 @@
 #include <string>
 #include <vector>
 
-namespace aip {
+namespace lep {
 namespace commands {
 
 namespace fs = std::filesystem;
@@ -264,4 +264,4 @@ bool zipExtract(const std::string& srcAbs, const std::string& dstAbs, std::strin
 }
 
 } // namespace commands
-} // namespace aip
+} // namespace lep

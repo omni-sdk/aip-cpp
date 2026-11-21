@@ -22,7 +22,7 @@ using socklen_type = socklen_t;
 #define CLOSE_SOCK close
 #endif
 
-namespace aip {
+namespace lep {
 namespace commands {
 
 namespace fs = std::filesystem;
@@ -569,4 +569,4 @@ bool FtpClient::rename(const std::string& from, const std::string& to, std::stri
 }
 
 } // namespace commands
-} // namespace aip
+} // namespace lep

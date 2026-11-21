@@ -2,7 +2,7 @@
 
 #include <string>
 
-namespace aip {
+namespace lep {
 namespace commands {
 
 // terminal 专用的平台执行接口，与 execute_platform 零复用、零依赖。
@@ -25,4 +25,4 @@ TerminalExecResult terminalExecPlatform(const std::string& cmd,
 void terminalKillProcessTree(int pid);
 
 } // namespace commands
-} // namespace aip
+} // namespace lep

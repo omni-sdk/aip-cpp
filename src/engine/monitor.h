@@ -3,7 +3,7 @@
 #include <memory>
 #include <string>
 
-namespace aip {
+namespace lep {
 namespace engine {
 
 // MonitorEvent 状态事件，用于向外部报告指令生命周期状态。
@@ -49,4 +49,4 @@ extern const char* const StateSkipped;
 std::string resultCodeToState(const std::string& code);
 
 } // namespace engine
-} // namespace aip
+} // namespace lep

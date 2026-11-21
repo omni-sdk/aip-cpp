@@ -7,7 +7,7 @@
 #include <string>
 #include <vector>
 
-namespace aip {
+namespace lep {
 namespace commands {
 
 namespace {
@@ -240,4 +240,4 @@ static struct WhenRegistrar {
 } _when_reg;
 
 } // namespace commands
-} // namespace aip
+} // namespace lep

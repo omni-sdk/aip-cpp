@@ -1,19 +1,19 @@
 @echo off
 cd /d "%~dp0"
 echo ============================================
-echo  AIP-CPP 全量构建
+echo  LEP-CPP 全量构建
 echo ============================================
 
 echo.
-echo [1/3] 编译 aip.exe ...
-call build_aip.bat
+echo [1/3] 编译 lep.exe ...
+call build_lep.bat
 if %ERRORLEVEL% NEQ 0 (
-    echo build_aip failed.
+    echo build_lep failed.
     exit /b 1
 )
 
 echo.
-echo [2/3] 编译 aip_ws.exe ...
+echo [2/3] 编译 lep_ws.exe ...
 call build_ws.bat
 if %ERRORLEVEL% NEQ 0 (
     echo build_ws failed.

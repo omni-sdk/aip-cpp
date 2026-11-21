@@ -2,7 +2,7 @@
 #include <string>
 #include <sstream>
 
-namespace aip {
+namespace lep {
 namespace engine {
 
 static int safeUtf8Cut(const std::string& s, int maxBytes) {
@@ -80,4 +80,4 @@ std::vector<Result> applyMaxLimit(const std::vector<Result>& results, int maxLim
 }
 
 } // namespace engine
-} // namespace aip
+} // namespace lep

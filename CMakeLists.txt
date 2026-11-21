@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(aip VERSION 1.2.0 LANGUAGES CXX)
+project(lep VERSION 1.2.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -81,11 +81,11 @@ set(COMMANDS_SOURCES
 set(CONFIGURE_SOURCES src/configure/configure.cpp)
 set(LOGGER_SOURCES src/logger/logger.cpp)
 
-add_executable(aip src/cmd/aip.cpp ${ENGINE_SOURCES} ${COMMANDS_SOURCES}
+add_executable(lep src/cmd/lep.cpp ${ENGINE_SOURCES} ${COMMANDS_SOURCES}
                      ${CONFIGURE_SOURCES} ${LOGGER_SOURCES})
 
-add_executable(aip_ws
-    src/server/aip_ws.cpp
+add_executable(lep_ws
+    src/server/lep_ws.cpp
     src/server/ws_json.cpp
     src/server/ws_proto.cpp
     src/server/ws_pool.cpp
@@ -100,11 +100,11 @@ add_executable(aip_ws
 )
 
 if(WIN32)
-    target_link_libraries(aip Threads::Threads winhttp)
-    target_link_libraries(aip_ws Threads::Threads ws2_32 winhttp)
+    target_link_libraries(lep Threads::Threads winhttp)
+    target_link_libraries(lep_ws Threads::Threads ws2_32 winhttp)
 else()
-    target_link_libraries(aip Threads::Threads)
-    target_link_libraries(aip_ws Threads::Threads)
+    target_link_libraries(lep Threads::Threads)
+    target_link_libraries(lep_ws Threads::Threads)
 endif()
 
-install(TARGETS aip aip_ws DESTINATION bin)
+install(TARGETS lep lep_ws DESTINATION bin)

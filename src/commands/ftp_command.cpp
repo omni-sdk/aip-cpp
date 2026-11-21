@@ -18,7 +18,7 @@
 #include <thread>
 #include <vector>
 
-namespace aip {
+namespace lep {
 namespace commands {
 
 namespace fs = std::filesystem;
@@ -534,4 +534,4 @@ FtpRegistrar() { engine::getDefaultRegister().registerCommand("ftp", std::make_s
 } _ftp_reg;
 
 } // namespace commands
-} // namespace aip
+} // namespace lep

@@ -1,6 +1,6 @@
 #include "engine/common.h"
 
-namespace aip {
+namespace lep {
 namespace engine {
 
 bool isValidToken(const std::string& s, int minLen, int maxLen) {
@@ -19,4 +19,4 @@ bool isValidID(const std::string& id) { return isValidToken(id, 2, 32); }
 bool isValidSentry(const std::string& sentry) { return isValidToken(sentry, 2, 32); }
 
 } // namespace engine
-} // namespace aip
+} // namespace lep

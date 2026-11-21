@@ -4,7 +4,7 @@
 #include <vector>
 #include <regex>
 
-namespace aip {
+namespace lep {
 namespace engine {
 
 // 公用工具函数
@@ -17,4 +17,4 @@ std::string decodeBytes(const std::string& raw, const std::string& encoding);
 std::string encodeBytes(const std::string& utf8, const std::string& encoding);
 
 } // namespace engine
-} // namespace aip
+} // namespace lep

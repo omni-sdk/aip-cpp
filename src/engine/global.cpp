@@ -2,7 +2,7 @@
 
 #include "engine/extract.h"
 
-namespace aip {
+namespace lep {
 namespace engine {
 
 Register& getDefaultRegister() {
@@ -30,4 +30,4 @@ std::pair<std::vector<std::string>, std::string> extractCommands(const std::stri
 }
 
 } // namespace engine
-} // namespace aip
+} // namespace lep

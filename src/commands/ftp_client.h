@@ -4,7 +4,7 @@
 #include <string>
 #include <vector>
 
-namespace aip {
+namespace lep {
 namespace commands {
 
 // FtpEntry LIST 返回的单条目录项
@@ -87,4 +87,4 @@ private:
 };
 
 } // namespace commands
-} // namespace aip
+} // namespace lep

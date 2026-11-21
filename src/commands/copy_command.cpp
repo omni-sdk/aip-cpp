@@ -8,7 +8,7 @@
 
 namespace fs = std::filesystem;
 
-namespace aip {
+namespace lep {
 namespace commands {
 
 class CopyCommand : public engine::Command {
@@ -75,4 +75,4 @@ static struct CopyRegistrar {
 } _copy_reg;
 
 } // namespace commands
-} // namespace aip
+} // namespace lep

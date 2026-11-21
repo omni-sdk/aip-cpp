@@ -12,7 +12,7 @@
 
 #pragma comment(lib, "winhttp.lib")
 
-namespace aip {
+namespace lep {
 namespace commands {
 
 namespace fs = std::filesystem;
@@ -151,7 +151,7 @@ HttpResponse httpDo(const HttpRequest& req) {
 
     WinHttpHandles h;
 
-    h.session = WinHttpOpen(L"AIP-Fetch/1.0",
+    h.session = WinHttpOpen(L"LEP-Fetch/1.0",
                             req.proxy.empty() ? WINHTTP_ACCESS_TYPE_DEFAULT_PROXY
                                               : WINHTTP_ACCESS_TYPE_NAMED_PROXY,
                             req.proxy.empty() ? WINHTTP_NO_PROXY_NAME : utf8ToWide(req.proxy).c_str(),
@@ -245,7 +245,7 @@ bool httpDownload(const std::string& url, const std::string& savePath,
     if (!p.ok) { errMsg = p.errorMsg; return false; }
 
     WinHttpHandles h;
-    h.session = WinHttpOpen(L"AIP-Fetch-Download/1.0",
+    h.session = WinHttpOpen(L"LEP-Fetch-Download/1.0",
                             proxy.empty() ? WINHTTP_ACCESS_TYPE_DEFAULT_PROXY
                                           : WINHTTP_ACCESS_TYPE_NAMED_PROXY,
                             proxy.empty() ? WINHTTP_NO_PROXY_NAME : utf8ToWide(proxy).c_str(),
@@ -265,7 +265,7 @@ bool httpDownload(const std::string& url, const std::string& savePath,
                                    p.https ? WINHTTP_FLAG_SECURE : 0);
     if (!h.request) { errMsg = "WinHttpOpenRequest failed"; return false; }
 
-    WinHttpAddRequestHeaders(h.request, L"User-Agent: AIP-Fetch-Download/1.0",
+    WinHttpAddRequestHeaders(h.request, L"User-Agent: LEP-Fetch-Download/1.0",
                              static_cast<DWORD>(-1), WINHTTP_ADDREQ_FLAG_ADD);
 
     if (startOffset > 0) {
@@ -359,6 +359,6 @@ bool httpDownload(const std::string& url, const std::string& savePath,
 }
 
 } // namespace commands
-} // namespace aip
+} // namespace lep
 
 #endif // _WIN32

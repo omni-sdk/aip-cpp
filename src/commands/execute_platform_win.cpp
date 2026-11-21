@@ -10,7 +10,7 @@
 #include <thread>
 #include <vector>
 
-namespace aip {
+namespace lep {
 namespace commands {
 
 namespace {
@@ -22,7 +22,7 @@ std::string createTempBat(const std::string& content) {
     if (n == 0 || n > MAX_PATH) return "";
 
     char tempFile[MAX_PATH] = {0};
-    if (GetTempFileNameA(tempDir, "AIP", 0, tempFile) == 0) return "";
+    if (GetTempFileNameA(tempDir, "LEP", 0, tempFile) == 0) return "";
 
     // GetTempFileName 创建的是 .tmp，改成 .bat
     std::string tmpPath(tempFile);
@@ -206,6 +206,6 @@ void killProcessTree(int pid) {
 }
 
 } // namespace commands
-} // namespace aip
+} // namespace lep
 
 #endif // _WIN32

@@ -7,7 +7,7 @@
 #include <vector>
 #include <iostream>
 
-namespace aip {
+namespace lep {
 namespace logger {
 
 enum class Level { DEBUG = 0, INFO = 1, WARN = 2, ERROR = 3, FATAL = 4 };
@@ -45,4 +45,4 @@ void Error(const char* fmt, ...);
 void Fatal(const char* fmt, ...);
 
 } // namespace logger
-} // namespace aip
+} // namespace lep

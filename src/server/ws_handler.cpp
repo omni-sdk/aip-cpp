@@ -28,7 +28,7 @@ std::string extractText(const std::string& payload) {
 
 } // namespace
 
-void StatusBroadcaster::onStatus(const aip::engine::MonitorEvent& event) {
+void StatusBroadcaster::onStatus(const lep::engine::MonitorEvent& event) {
     std::map<std::string, std::string> m;
     m["type"] = "status";
     m["id"] = event.id;
@@ -97,23 +97,23 @@ void handleClient(int sock, const std::string& cid) {
 
         std::string inp = extractText(p);
 
-        auto ir = aip::engine::inspect(inp);
+        auto ir = lep::engine::inspect(inp);
         if (ir.empty()) continue;
 
         bool ok = false;
         for (auto& r : ir) if (r.code == "20") { ok = true; break; }
 
         std::string rt;
-        int ml = aip::configure::getInt("max_limit");
+        int ml = lep::configure::getInt("max_limit");
         if (ml <= 0) ml = 20000;
 
         if (!ok) {
-            ir = aip::engine::applyMaxLimit(ir, ml);
-            rt = aip::engine::marshal(ir);
+            ir = lep::engine::applyMaxLimit(ir, ml);
+            rt = lep::engine::marshal(ir);
         } else {
-            auto rr = aip::engine::execute(inp);
-            rr = aip::engine::applyMaxLimit(rr, ml);
-            rt = aip::engine::marshal(rr);
+            auto rr = lep::engine::execute(inp);
+            rr = lep::engine::applyMaxLimit(rr, ml);
+            rt = lep::engine::marshal(rr);
         }
 
         std::map<std::string, std::string> rm;

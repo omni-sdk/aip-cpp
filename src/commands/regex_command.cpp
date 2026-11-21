@@ -7,7 +7,7 @@
 #include <sstream>
 #include <string>
 
-namespace aip {
+namespace lep {
 namespace commands {
 
 class RegexCommand : public engine::Command, public engine::MetaProvider {
@@ -99,4 +99,4 @@ static struct RegexRegistrar {
 } _regex_reg;
 
 } // namespace commands
-} // namespace aip
+} // namespace lep

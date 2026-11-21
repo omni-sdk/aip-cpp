@@ -12,7 +12,7 @@
 
 namespace fs = std::filesystem;
 
-namespace aip {
+namespace lep {
 namespace commands {
 
 class PipeCommand : public engine::Command, public engine::MetaProvider {
@@ -84,4 +84,4 @@ static struct PipeRegistrar {
 } _pipe_reg;
 
 } // namespace commands
-} // namespace aip
+} // namespace lep

@@ -2,7 +2,7 @@
 
 #include <mutex>
 
-namespace aip {
+namespace lep {
 namespace engine {
 
 const char* const StateInspectStarted = "inspect_started";
@@ -60,4 +60,4 @@ std::string resultCodeToState(const std::string& code) {
 }
 
 } // namespace engine
-} // namespace aip
+} // namespace lep

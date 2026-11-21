@@ -1,6 +1,6 @@
 @echo off
 cd /d "%~dp0"
-echo Compiling AIP C++ STRESS test...
+echo Compiling LEP C++ STRESS test...
 g++ -std=c++17 -I./src ^
     ./test/test_stress.cpp ^
     ./src/engine/common.cpp ^

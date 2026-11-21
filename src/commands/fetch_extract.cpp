@@ -7,7 +7,7 @@
 #include <string>
 #include <vector>
 
-namespace aip {
+namespace lep {
 namespace commands {
 
 namespace {
@@ -411,4 +411,4 @@ std::string fetchExtractMeta(const std::string& body) {
 }
 
 } // namespace commands
-} // namespace aip
+} // namespace lep

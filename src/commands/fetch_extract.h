@@ -2,7 +2,7 @@
 
 #include <string>
 
-namespace aip {
+namespace lep {
 namespace commands {
 
 // 内容提取模式（与 Go 版 fetch 的 mode 参数对齐）
@@ -16,4 +16,4 @@ std::string fetchExtractTable(const std::string& body);      // table
 std::string fetchExtractMeta(const std::string& body);       // meta
 
 } // namespace commands
-} // namespace aip
+} // namespace lep
