@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""LEP-CPP WebSocket 端到端测试客户端。
+"""AIP-CPP WebSocket 端到端测试客户端。
 
 覆盖：
   1. 握手（含 Sec-WebSocket-Protocol）
@@ -18,7 +18,7 @@ import base64
 import os
 
 HOST = "127.0.0.1"
-PORT = int(os.environ.get("LEP_WS_PORT", "9700"))
+PORT = int(os.environ.get("AIP_WS_PORT", "9700"))
 
 PASS = 0
 FAIL = 0
@@ -167,7 +167,7 @@ def http_get(path):
 
 
 def main():
-    print(f"LEP-CPP WebSocket 测试  {HOST}:{PORT}\n")
+    print(f"AIP-CPP WebSocket 测试  {HOST}:{PORT}\n")
 
     # ---------- 1. 握手 ----------
     c = WSClient(HOST, PORT, "clientA")

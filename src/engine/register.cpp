@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <regex>
 
-namespace lep {
+namespace aip {
 namespace engine {
 
 void Register::registerCommand(const std::string& name, std::shared_ptr<Command> cmd) {
@@ -236,4 +236,4 @@ Params parseOneCommand(const std::vector<std::string>& lines, int start, int& ne
 }
 
 } // namespace engine
-} // namespace lep
+} // namespace aip

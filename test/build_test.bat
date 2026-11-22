@@ -1,6 +1,6 @@
 @echo off
 cd /d "%~dp0.."
-echo Compiling LEP C++ full test suite...
+echo Compiling AIP C++ full test suite...
 g++ -std=c++17 -I./src ^
     ./test/test_suite.cpp ^
     ./src/engine/common.cpp ^

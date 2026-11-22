@@ -19,7 +19,7 @@
 #include <unistd.h>
 #endif
 
-namespace lep {
+namespace aip {
 namespace commands {
 
 namespace {
@@ -367,4 +367,4 @@ static struct DaemonRegistrar {
 } _daemon_reg;
 
 } // namespace commands
-} // namespace lep
+} // namespace aip

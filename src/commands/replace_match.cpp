@@ -4,7 +4,7 @@
 #include <sstream>
 #include <vector>
 
-namespace lep {
+namespace aip {
 namespace commands {
 
 namespace {
@@ -259,4 +259,4 @@ MatchResult smartMatch(const std::string& content, const std::string& raw, const
 }
 
 } // namespace commands
-} // namespace lep
+} // namespace aip

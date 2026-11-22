@@ -8,7 +8,7 @@
 #include "logger/logger.h"
 #include <sstream>
 
-namespace lep {
+namespace aip {
 namespace engine {
 
 namespace {
@@ -226,4 +226,4 @@ std::vector<Result> Executor::inspect(const std::string& input) {
 }
 
 } // namespace engine
-} // namespace lep
+} // namespace aip

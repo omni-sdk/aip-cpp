@@ -5,7 +5,7 @@
 #include "register.h"
 #include "result.h"
 
-namespace lep {
+namespace aip {
 namespace engine {
 
 class Executor {
@@ -25,4 +25,4 @@ private:
 };
 
 } // namespace engine
-} // namespace lep
+} // namespace aip

@@ -9,7 +9,7 @@
 
 namespace fs = std::filesystem;
 
-namespace lep {
+namespace aip {
 namespace commands {
 
 class StatCommand : public engine::Command {
@@ -106,4 +106,4 @@ static struct StatRegistrar {
 } _stat_reg;
 
 } // namespace commands
-} // namespace lep
+} // namespace aip

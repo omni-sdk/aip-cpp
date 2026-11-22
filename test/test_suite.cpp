@@ -1,4 +1,4 @@
-// test_suite.cpp — lep-cpp 多维度测试套件（修正版）
+// test_suite.cpp — aip-cpp 多维度测试套件（修正版）
 #include <cstdio>
 #include <filesystem>
 #include <fstream>
@@ -34,27 +34,27 @@ static void check(bool cond, const std::string& name, const std::string& detail 
     }
 }
 
-static std::string dataOf(const lep::engine::Result& r) {
+static std::string dataOf(const aip::engine::Result& r) {
     if (!r.data.has_value()) return "";
     if (r.data.type() == typeid(std::string)) return std::any_cast<std::string>(r.data);
     return "";
 }
 
-static lep::engine::Result runOne(const std::string& input) {
-    auto rs = lep::engine::execute(input);
-    if (rs.empty()) return lep::engine::Result::error("", "no result");
+static aip::engine::Result runOne(const std::string& input) {
+    auto rs = aip::engine::execute(input);
+    if (rs.empty()) return aip::engine::Result::error("", "no result");
     return rs[0];
 }
 
 static void writeFile(const std::string& rel, const std::string& content) {
-    std::string abs = lep::engine::resolvePath(rel);
+    std::string abs = aip::engine::resolvePath(rel);
     fs::create_directories(fs::path(abs).parent_path());
     std::ofstream f(abs, std::ios::binary | std::ios::trunc);
     f.write(content.data(), static_cast<std::streamsize>(content.size()));
 }
 
 static std::string readFile(const std::string& rel) {
-    std::ifstream f(lep::engine::resolvePath(rel), std::ios::binary);
+    std::ifstream f(aip::engine::resolvePath(rel), std::ios::binary);
     if (!f) return "";
     std::ostringstream oss;
     oss << f.rdbuf();
@@ -65,7 +65,7 @@ static std::string readFile(const std::string& rel) {
 static void testProtocolLayer() {
     std::cout << "\n=== A. 协议解析层 ===\n";
 
-    check(lep::engine::hasCommand("read"), "A1-1 read 已注册");
+    check(aip::engine::hasCommand("read"), "A1-1 read 已注册");
 
     auto r = runOne("make#p01:./t/a#b.txt");
     check(r.code == "20", "A1-2 主参数含 # 可被解析", r.code + " " + r.text);
@@ -100,21 +100,21 @@ static void testProtocolLayer() {
     check(r.code == "40" && r.text.find("not closed") != std::string::npos,
           "A8-1 未闭合哨兵块返回 40", r.code + " " + r.text);
 
-    auto ir = lep::engine::inspect("uname#i01:\nnotexist#i02:");
+    auto ir = aip::engine::inspect("uname#i01:\nnotexist#i02:");
     check(ir.size() == 2 && ir[0].code == "20" && ir[1].code == "41",
           "A9-1 inspect 返回逐条结果");
 
-    lep::engine::setAllowedCommands({"uname"});
+    aip::engine::setAllowedCommands({"uname"});
     r = runOne("read#w01:./x");
     check(r.code == "45", "A10-1 白名单拦截返回 45", r.code);
-    lep::engine::setAllowedCommands({});
+    aip::engine::setAllowedCommands({});
 
-    auto ext = lep::engine::extractCommands(
+    auto ext = aip::engine::extractCommands(
         "前置文本\nuname#e01:\n中间文本\nuname#e02:");
     check(ext.first.size() == 2, "A11-1 ExtractCommands 提取 2 条指令",
           std::to_string(ext.first.size()));
 
-    auto rs = lep::engine::execute("say#sp01:hello\nuname#sp02:");
+    auto rs = aip::engine::execute("say#sp01:hello\nuname#sp02:");
     check(rs.size() == 1 && rs[0].cmd == "uname", "A12-1 say 单工不进结果集",
           std::to_string(rs.size()));
 }
@@ -264,15 +264,15 @@ static void testFileCommands() {
           dataOf(r));
 
     r = runOne("copy#f23:./tf/a.txt\nto:./tf/a_copy.txt");
-    check(r.code == "20" && fs::exists(lep::engine::resolvePath("./tf/a_copy.txt")),
+    check(r.code == "20" && fs::exists(aip::engine::resolvePath("./tf/a_copy.txt")),
           "C7-1 copy 文件", r.code);
 
     r = runOne("move#f24:./tf/a_copy.txt\nto:./tf/a_moved.txt");
-    check(r.code == "20" && fs::exists(lep::engine::resolvePath("./tf/a_moved.txt")),
+    check(r.code == "20" && fs::exists(aip::engine::resolvePath("./tf/a_moved.txt")),
           "C7-2 move 文件", r.code);
 
     r = runOne("rename#f25:./tf/a_moved.txt\nto:./tf/a_renamed.txt");
-    check(r.code == "20" && fs::exists(lep::engine::resolvePath("./tf/a_renamed.txt")),
+    check(r.code == "20" && fs::exists(aip::engine::resolvePath("./tf/a_renamed.txt")),
           "C7-3 rename 文件", r.code);
 
     r = runOne("list#f26:./tf/");
@@ -309,20 +309,20 @@ static void testFileCommands() {
     check(r.code == "40", "C9-3 find 缺参数返回 40", r.code);
 
     r = runOne("zip#f34:./tf/\nto:./tf_archive.zip");
-    check(r.code == "20" && fs::exists(lep::engine::resolvePath("./tf_archive.zip")),
+    check(r.code == "20" && fs::exists(aip::engine::resolvePath("./tf_archive.zip")),
           "C10-1 zip 压缩目录", r.code + " " + r.text);
 
     // 与 Go 版一致：以 src 为基准做 Rel，压缩包内为扁平结构
     r = runOne("unzip#f35:./tf_archive.zip\nto:./tf_unzip/");
-    check(r.code == "20" && fs::exists(lep::engine::resolvePath("./tf_unzip/a.txt")),
+    check(r.code == "20" && fs::exists(aip::engine::resolvePath("./tf_unzip/a.txt")),
           "C10-2 unzip 解压", r.code + " " + r.text);
 
     r = runOne("zip#f36:./tf/a.txt\nto:./tf_file.tar\nformat:tar");
-    check(r.code == "20" && fs::exists(lep::engine::resolvePath("./tf_file.tar")),
+    check(r.code == "20" && fs::exists(aip::engine::resolvePath("./tf_file.tar")),
           "C10-3 zip 生成 tar 格式", r.code);
 
     r = runOne("unzip#f37:./tf_file.tar\nto:./tf_tar_unzip/");
-    check(r.code == "20" && fs::exists(lep::engine::resolvePath("./tf_tar_unzip/a.txt")),
+    check(r.code == "20" && fs::exists(aip::engine::resolvePath("./tf_tar_unzip/a.txt")),
           "C10-4 unzip 解压 tar", r.code + " " + r.text);
 
     r = runOne("make#f38:./tf/todelete.txt\ntext@sf22:\nbye\nsf22");
@@ -381,13 +381,13 @@ static void testTextCommands() {
           "D4-4 when 支持 != 运算", dataOf(r));
 
     {
-        std::string abs = lep::engine::resolvePath("./tt/run.lep");
+        std::string abs = aip::engine::resolvePath("./tt/run.aip");
         fs::create_directories(fs::path(abs).parent_path());
         std::ofstream f(abs);
         f << "uname#ru1:\n";
         f.close();
     }
-    r = runOne("run#t09:./tt/run.lep");
+    r = runOne("run#t09:./tt/run.aip");
     check(r.code == "20" && dataOf(r).find("os:") != std::string::npos,
           "D5-1 run 执行指令文件", r.code);
 }
@@ -432,7 +432,7 @@ static void testExecCommands() {
     r = runOne("terminal#x09:ping -n 5 127.0.0.1\ntimeout:100ms");
     check(r.code == "50", "E2-3 terminal 超时返回 50", r.code);
 
-    check(lep::engine::hasCommand("execute") && lep::engine::hasCommand("terminal"),
+    check(aip::engine::hasCommand("execute") && aip::engine::hasCommand("terminal"),
           "E3-1 execute 与 terminal 均已注册");
 }
 
@@ -533,9 +533,9 @@ static void testMarshalTruncate() {
     std::cout << "\n=== G. 序列化与截断 ===\n";
 
     {
-        lep::engine::Result r = lep::engine::Result::success("id1", std::string("hello"));
+        aip::engine::Result r = aip::engine::Result::success("id1", std::string("hello"));
         r.cmd = "uname";
-        std::string out = lep::engine::marshal(std::any(std::vector<lep::engine::Result>{r}));
+        std::string out = aip::engine::marshal(std::any(std::vector<aip::engine::Result>{r}));
         check(out.find("cmd:uname") != std::string::npos &&
                   out.find("id:id1") != std::string::npos &&
                   out.find("code:20") != std::string::npos &&
@@ -544,24 +544,24 @@ static void testMarshalTruncate() {
     }
 
     {
-        lep::engine::Result r = lep::engine::Result::success("id2", std::string("L1\nL2"));
-        std::string out = lep::engine::marshal(std::any(std::vector<lep::engine::Result>{r}));
+        aip::engine::Result r = aip::engine::Result::success("id2", std::string("L1\nL2"));
+        std::string out = aip::engine::marshal(std::any(std::vector<aip::engine::Result>{r}));
         check(out.find("data@") != std::string::npos, "G1-2 多行 data 走哨兵", out);
     }
 
     {
-        lep::engine::Result r = lep::engine::Result::success("id3", std::string("x"));
-        std::string out = lep::engine::marshal(std::any(std::vector<lep::engine::Result>{r}));
+        aip::engine::Result r = aip::engine::Result::success("id3", std::string("x"));
+        std::string out = aip::engine::marshal(std::any(std::vector<aip::engine::Result>{r}));
         check(out.find("cmd:") == std::string::npos, "G1-3 空 cmd 不输出", out);
     }
 
     {
-        std::vector<lep::engine::Result> rs;
+        std::vector<aip::engine::Result> rs;
         for (int i = 0; i < 10; ++i) {
-            rs.push_back(lep::engine::Result::success(
+            rs.push_back(aip::engine::Result::success(
                 "t" + std::to_string(i), std::string(1000, 'A')));
         }
-        auto out = lep::engine::applyMaxLimit(rs, 3000);
+        auto out = aip::engine::applyMaxLimit(rs, 3000);
         bool anyTruncated = false;
         for (const auto& r : out) if (r.truncated) anyTruncated = true;
         check(anyTruncated, "G2-1 超限触发截断");
@@ -579,9 +579,9 @@ static void testMarshalTruncate() {
     {
         std::string cn;
         for (int i = 0; i < 1000; ++i) cn += "中";
-        std::vector<lep::engine::Result> rs;
-        rs.push_back(lep::engine::Result::success("u1", cn));
-        auto out = lep::engine::applyMaxLimit(rs, 200);
+        std::vector<aip::engine::Result> rs;
+        rs.push_back(aip::engine::Result::success("u1", cn));
+        auto out = aip::engine::applyMaxLimit(rs, 200);
         if (!out.empty() && out[0].data.has_value() &&
             out[0].data.type() == typeid(std::string)) {
             std::string s = std::any_cast<std::string>(out[0].data);
@@ -609,66 +609,66 @@ static void testMarshalTruncate() {
 static void testConfigPath() {
     std::cout << "\n=== H. 配置与路径 ===\n";
 
-    std::string ws = lep::engine::workspaceDir();
+    std::string ws = aip::engine::workspaceDir();
     check(!ws.empty() && fs::path(ws).is_absolute(), "H1-1 workspaceDir 返回绝对路径", ws);
 
-    std::string abs = lep::engine::resolvePath("./abc.txt");
+    std::string abs = aip::engine::resolvePath("./abc.txt");
     check(fs::path(abs).is_absolute(), "H1-2 resolvePath 返回绝对路径", abs);
 
     std::string given = (fs::path(ws) / "x.txt").string();
-    std::string resolved = lep::engine::resolvePath(given);
+    std::string resolved = aip::engine::resolvePath(given);
     check(fs::path(resolved) == fs::path(given).lexically_normal(),
           "H1-3 绝对路径原样返回", resolved);
 
     std::string outside = (fs::path(ws).parent_path().parent_path() / "outside.txt").string();
-    std::string rel = lep::engine::toRelativePath(outside);
+    std::string rel = aip::engine::toRelativePath(outside);
     check(rel == outside || rel.find("..") == std::string::npos,
           "H1-4 越界路径不输出 ../..", rel);
 
-    std::string wd = lep::engine::resolveWorkdirPath("./");
+    std::string wd = aip::engine::resolveWorkdirPath("./");
     check(fs::path(wd).is_absolute(), "H1-5 resolveWorkdirPath 返回绝对路径", wd);
 
-    check(!lep::configure::getString("workspace").empty(), "H2-1 workspace 配置可读");
-    check(lep::configure::getInt("max_limit") > 0, "H2-2 max_limit 配置可读");
-    check(lep::configure::getInt("trash_limit") > 0, "H2-3 trash_limit 配置可读");
+    check(!aip::configure::getString("workspace").empty(), "H2-1 workspace 配置可读");
+    check(aip::configure::getInt("max_limit") > 0, "H2-2 max_limit 配置可读");
+    check(aip::configure::getInt("trash_limit") > 0, "H2-3 trash_limit 配置可读");
 }
 
 // ---------- I. 回归用例 ----------
 static void testRegression() {
     std::cout << "\n=== I. 回归用例 ===\n";
 
-    lep::configure::set("mode", std::string("single"));
-    auto rs = lep::engine::execute("uname#rg1:\nuname#rg2:");
+    aip::configure::set("mode", std::string("single"));
+    auto rs = aip::engine::execute("uname#rg1:\nuname#rg2:");
     check(rs.size() == 1, "I1-1 mode=single 只执行首条", std::to_string(rs.size()));
-    lep::configure::set("mode", std::string("multi"));
+    aip::configure::set("mode", std::string("multi"));
 
-    lep::configure::set("on_error", std::string("stop"));
-    rs = lep::engine::execute("read#rg3:./not_exist\nuname#rg4:");
+    aip::configure::set("on_error", std::string("stop"));
+    rs = aip::engine::execute("read#rg3:./not_exist\nuname#rg4:");
     bool hasSkipped = false;
     for (const auto& r : rs) {
         if (r.code == "40" && r.text.find("skipped") != std::string::npos) hasSkipped = true;
     }
     check(hasSkipped, "I1-2 on_error=stop 标记 skipped");
-    lep::configure::set("on_error", std::string("continue"));
+    aip::configure::set("on_error", std::string("continue"));
 
-    rs = lep::engine::execute("read#rg5:./not_exist\nuname#rg6:");
+    rs = aip::engine::execute("read#rg5:./not_exist\nuname#rg6:");
     bool hasUname = false;
     for (const auto& r : rs) if (r.cmd == "uname" && r.code == "20") hasUname = true;
     check(hasUname, "I1-3 on_error=continue 继续执行");
 
-    rs = lep::engine::execute("这不是指令\nuname#rg7:");
+    rs = aip::engine::execute("这不是指令\nuname#rg7:");
     check(rs.size() == 1 && rs[0].cmd == "uname", "I1-4 非指令行静默跳过",
           std::to_string(rs.size()));
 
-    rs = lep::engine::execute("");
+    rs = aip::engine::execute("");
     check(rs.empty(), "I1-5 空输入返回空结果");
 
     {
-        auto r = lep::engine::executeSingle("uname#rg8:");
+        auto r = aip::engine::executeSingle("uname#rg8:");
         check(r.code == "20", "I1-6 executeSingle 返回首条", r.code);
     }
 
-    auto names = lep::engine::listCommands();
+    auto names = aip::engine::listCommands();
     std::vector<std::string> required = {
         "make", "read", "write", "delete", "list", "tree", "stat", "find",
         "replace", "insert", "append", "copy", "move", "rename",
@@ -688,12 +688,12 @@ static void testRegression() {
           missing == 0 ? "" : "missing: " + missingNames);
 
     // config / workspace 指令按需求不实现
-    check(!lep::engine::hasCommand("config"), "I1-8 config 指令未注册（按需求）");
-    check(!lep::engine::hasCommand("workspace"), "I1-9 workspace 指令未注册（按需求）");
+    check(!aip::engine::hasCommand("config"), "I1-8 config 指令未注册（按需求）");
+    check(!aip::engine::hasCommand("workspace"), "I1-9 workspace 指令未注册（按需求）");
 }
 
 int main(int argc, char* argv[]) {
-    // 与 lep.exe 行为一致：若可执行文件同级目录存在 config/app.yaml，则切换过去，
+    // 与 aip.exe 行为一致：若可执行文件同级目录存在 config/app.yaml，则切换过去，
     // 避免从其他工作目录启动时读不到配置而回退到默认值。
     {
         namespace fsx = std::filesystem;
@@ -711,13 +711,13 @@ int main(int argc, char* argv[]) {
         }
     }
 
-    if (!lep::configure::load("config")) {
+    if (!aip::configure::load("config")) {
         std::cerr << "config load failed\n";
         return 1;
     }
 
-    std::cout << "LEP-CPP 多维度测试套件\n";
-    std::cout << "workspace: " << lep::engine::workspaceDir() << "\n";
+    std::cout << "AIP-CPP 多维度测试套件\n";
+    std::cout << "workspace: " << aip::engine::workspaceDir() << "\n";
 
     testProtocolLayer();
     testEncodingLayer();

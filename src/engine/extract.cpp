@@ -6,12 +6,12 @@
 #include "engine/inspect.h"
 #include "engine/register.h"
 
-namespace lep {
+namespace aip {
 namespace engine {
 
 namespace {
 
-// commandStartPattern 匹配 LEP 指令头，允许出现在文本行任意位置。
+// commandStartPattern 匹配 AIP 指令头，允许出现在文本行任意位置。
 // 指令名可含命名空间（点分隔）、连字符、下划线，但不能以数字开头。
 // id 长度 2~32，由字母、数字、连字符、下划线组成。
 const std::regex& commandStartPattern() {
@@ -161,4 +161,4 @@ void extractRecursive(const std::string& input, std::vector<std::string>& comman
 } // namespace
 
 } // namespace engine
-} // namespace lep
+} // namespace aip

@@ -9,7 +9,7 @@
 
 namespace fs = std::filesystem;
 
-namespace lep {
+namespace aip {
 namespace commands {
 
 class TreeCommand : public engine::Command {
@@ -119,4 +119,4 @@ static struct TreeRegistrar {
 } _tree_reg;
 
 } // namespace commands
-} // namespace lep
+} // namespace aip

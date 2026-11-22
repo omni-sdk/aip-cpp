@@ -7,7 +7,7 @@
 #include <sstream>
 #include <string>
 
-namespace lep {
+namespace aip {
 namespace commands {
 
 // help 指令：读取 ./docs 下的文档内容。
@@ -60,7 +60,7 @@ public:
 help
 
 ### 示例
-- # 获取LEP帮助文档
+- # 获取AIP帮助文档
 help#a1b2:)";
     }
 };
@@ -70,4 +70,4 @@ static struct HelpRegistrar {
 } _help_reg;
 
 } // namespace commands
-} // namespace lep
+} // namespace aip

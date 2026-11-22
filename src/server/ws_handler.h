@@ -11,8 +11,8 @@ namespace ws_handler {
     void heartbeatThread(int intervalSeconds);
 
     // StatusBroadcaster 实现 engine::StatusListener，将指令状态实时推送到全部连接。
-    class StatusBroadcaster : public lep::engine::StatusListener {
+    class StatusBroadcaster : public aip::engine::StatusListener {
     public:
-        void onStatus(const lep::engine::MonitorEvent& event) override;
+        void onStatus(const aip::engine::MonitorEvent& event) override;
     };
 }

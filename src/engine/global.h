@@ -9,7 +9,7 @@
 #include "executor.h"
 #include "result.h"
 
-namespace lep {
+namespace aip {
 namespace engine {
 
 Register& getDefaultRegister();
@@ -26,8 +26,8 @@ std::vector<std::string> listCommands();
 bool hasCommand(const std::string& name);
 void setAllowedCommands(const std::vector<std::string>& cmds);
 
-// 从任意文本中提取 LEP 指令，返回指令列表与剩余文本。
+// 从任意文本中提取 AIP 指令，返回指令列表与剩余文本。
 std::pair<std::vector<std::string>, std::string> extractCommands(const std::string& input);
 
 } // namespace engine
-} // namespace lep
+} // namespace aip

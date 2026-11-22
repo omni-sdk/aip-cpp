@@ -6,7 +6,7 @@
 #include <cstdlib>
 #include <string>
 
-namespace lep {
+namespace aip {
 namespace commands {
 
 namespace {
@@ -181,4 +181,4 @@ static struct PowerRegistrar {
 } _power_reg;
 
 } // namespace commands
-} // namespace lep
+} // namespace aip

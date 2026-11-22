@@ -9,7 +9,7 @@
 #include <thread>
 #include <vector>
 
-namespace lep {
+namespace aip {
 namespace commands {
 
 namespace {
@@ -149,6 +149,6 @@ void terminalKillProcessTree(int pid) {
 }
 
 } // namespace commands
-} // namespace lep
+} // namespace aip
 
 #endif // _WIN32

@@ -5,10 +5,10 @@
 #include <optional>
 #include <cstdint>
 
-namespace lep {
+namespace aip {
 namespace engine {
 
-// LEP 统一结果结构
+// AIP 统一结果结构
 struct Result {
     std::string cmd;    // 指令名，非空时序列化输出（对齐 Go 版 Cmd omitempty）
     std::string id;
@@ -31,4 +31,4 @@ struct Result {
 };
 
 } // namespace engine
-} // namespace lep
+} // namespace aip

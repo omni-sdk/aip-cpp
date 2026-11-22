@@ -20,7 +20,7 @@
 
 int main(int argc, char* argv[]) {
 #ifdef _WIN32
-    // 关闭 stdout 文本模式转换，避免 \n 被转成 \r\n，保证 LEP 输出字节与 Go 版一致
+    // 关闭 stdout 文本模式转换，避免 \n 被转成 \r\n，保证 AIP 输出字节与 Go 版一致
     _setmode(_fileno(stdout), _O_BINARY);
 #endif
 
@@ -68,22 +68,22 @@ int main(int argc, char* argv[]) {
         if (fs::exists(exePath / "config" / "app.yaml")) fs::current_path(exePath);
     } catch (...) {}
 
-    if (!lep::configure::load("config")) {
+    if (!aip::configure::load("config")) {
         std::string msg = "code:40\nid:\ntext:config load failed\n";
         fwrite(msg.data(), 1, msg.size(), stdout);
         return 1;
     }
-    std::string ws_ = lep::configure::getString("workspace");
+    std::string ws_ = aip::configure::getString("workspace");
     if (ws_.empty()) {
         std::string msg = "code:40\nid:\ntext:missing workspace\n";
         fwrite(msg.data(), 1, msg.size(), stdout);
         return 1;
     }
 
-    int ml = lep::configure::getInt("max_limit");
+    int ml = aip::configure::getInt("max_limit");
     if (ml <= 0) ml = 20000;
 
-    auto ir = lep::engine::inspect(input);
+    auto ir = aip::engine::inspect(input);
     if (ir.empty()) return 0;
 
     bool ok = false;
@@ -91,18 +91,18 @@ int main(int argc, char* argv[]) {
 
     std::string output;
     if (!ok) {
-        ir = lep::engine::applyMaxLimit(ir, ml);
-        output = lep::engine::marshal(ir);
+        ir = aip::engine::applyMaxLimit(ir, ml);
+        output = aip::engine::marshal(ir);
     } else {
-        lep::logger::initWithConfig(
-            lep::configure::getString("log_dir"),
-            lep::configure::getString("log_level"),
-            lep::configure::getBool("log_stdout"),
-            lep::configure::getBool("log_file")
+        aip::logger::initWithConfig(
+            aip::configure::getString("log_dir"),
+            aip::configure::getString("log_level"),
+            aip::configure::getBool("log_stdout"),
+            aip::configure::getBool("log_file")
         );
-        auto rr = lep::engine::execute(input);
-        rr = lep::engine::applyMaxLimit(rr, ml);
-        output = lep::engine::marshal(rr);
+        auto rr = aip::engine::execute(input);
+        rr = aip::engine::applyMaxLimit(rr, ml);
+        output = aip::engine::marshal(rr);
     }
 
     fwrite(output.data(), 1, output.size(), stdout);

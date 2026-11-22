@@ -10,7 +10,7 @@
 #include "engine/workspace.h"
 #include "logger/logger.h"
 
-namespace lep {
+namespace aip {
 namespace commands {
 
 namespace fs = std::filesystem;
@@ -70,4 +70,4 @@ void cleanOldTerminalLogsIfNeeded() {
 }
 
 } // namespace commands
-} // namespace lep
+} // namespace aip

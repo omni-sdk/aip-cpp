@@ -6,7 +6,7 @@
 
 #include "configure/configure.h"
 
-namespace lep {
+namespace aip {
 namespace engine {
 
 namespace fs = std::filesystem;
@@ -93,4 +93,4 @@ std::string getWorkspaceRoot() {
 }
 
 } // namespace engine
-} // namespace lep
+} // namespace aip

@@ -2,7 +2,7 @@
 
 #include <string>
 
-namespace lep {
+namespace aip {
 namespace engine {
 
 // 编码统一入口，供 make/read/write/append/insert/replace/pipe/regex 复用。
@@ -27,4 +27,4 @@ bool encodeFromUtf8(const std::string& utf8, const std::string& encoding,
 std::string normalizeEncoding(const std::string& encoding);
 
 } // namespace engine
-} // namespace lep
+} // namespace aip

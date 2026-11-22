@@ -1,6 +1,6 @@
 #include "engine/result.h"
 
-namespace lep {
+namespace aip {
 namespace engine {
 
 Result Result::success(const std::string& id, std::any data) {
@@ -29,4 +29,4 @@ Result Result::commandNotFound(const std::string& id, const std::string& cmdName
 }
 
 } // namespace engine
-} // namespace lep
+} // namespace aip

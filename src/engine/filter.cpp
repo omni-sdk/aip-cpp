@@ -2,7 +2,7 @@
 
 #include <mutex>
 
-namespace lep {
+namespace aip {
 namespace engine {
 
 namespace {
@@ -21,4 +21,4 @@ std::shared_ptr<CommandFilter> getFilter() {
 }
 
 } // namespace engine
-} // namespace lep
+} // namespace aip

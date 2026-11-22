@@ -5,7 +5,7 @@
 #include <map>
 #include <memory>
 
-namespace lep {
+namespace aip {
 namespace commands {
 
 namespace {
@@ -246,4 +246,4 @@ HtmlNode parseHtml(const std::string& html) {
 }
 
 } // namespace commands
-} // namespace lep
+} // namespace aip

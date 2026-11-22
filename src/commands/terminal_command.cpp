@@ -14,7 +14,7 @@
 
 namespace fs = std::filesystem;
 
-namespace lep {
+namespace aip {
 namespace commands {
 
 namespace {
@@ -199,4 +199,4 @@ static struct TerminalRegistrar {
 } _terminal_reg;
 
 } // namespace commands
-} // namespace lep
+} // namespace aip

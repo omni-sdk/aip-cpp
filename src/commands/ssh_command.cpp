@@ -35,7 +35,7 @@ using ssh_socklen = socklen_t;
 #define SSH_CLOSE close
 #endif
 
-namespace lep {
+namespace aip {
 namespace commands {
 
 namespace fs = std::filesystem;
@@ -248,7 +248,7 @@ private:
         probe.user = user;
         probe.pass = pass;
 
-        std::string verifyCmd = "echo lep_ssh_probe";
+        std::string verifyCmd = "echo aip_ssh_probe";
         std::string fullCmd = buildSshCommand(probe, verifyCmd);
         engine::Result r = runShell(fullCmd);
         if (r.code != "20") {
@@ -464,4 +464,4 @@ static struct SshRegistrar {
 } _ssh_reg;
 
 } // namespace commands
-} // namespace lep
+} // namespace aip

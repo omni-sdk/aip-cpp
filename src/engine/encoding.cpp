@@ -7,7 +7,7 @@
 #include <windows.h>
 #endif
 
-namespace lep {
+namespace aip {
 namespace engine {
 
 namespace {
@@ -199,4 +199,4 @@ bool encodeFromUtf8(const std::string& utf8, const std::string& encoding,
 }
 
 } // namespace engine
-} // namespace lep
+} // namespace aip

@@ -1,8 +1,8 @@
 @echo off
 cd /d "%~dp0"
-echo Compiling LEP CLI Tool...
+echo Compiling AIP CLI Tool...
 g++ -std=c++17 -I./src ^
-    ./src/cmd/lep.cpp ^
+    ./src/cmd/aip.cpp ^
     ./src/engine/common.cpp ^
     ./src/engine/encoding.cpp ^
     ./src/engine/inspect.cpp ^
@@ -68,9 +68,9 @@ g++ -std=c++17 -I./src ^
     ./src/commands/help_command.cpp ^
     ./src/configure/configure.cpp ^
     ./src/logger/logger.cpp ^
-    -lwinhttp -lws2_32 -o ./lep.exe
+    -lwinhttp -lws2_32 -o ./aip.exe
 if %ERRORLEVEL% EQU 0 (
-    echo Build succeeded: lep.exe
+    echo Build succeeded: aip.exe
 ) else (
     echo Build failed with error code %ERRORLEVEL%.
 )

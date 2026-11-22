@@ -1,7 +1,7 @@
 #include "engine/params.h"
 #include <cstdlib>
 
-namespace lep {
+namespace aip {
 namespace engine {
 
 std::optional<std::string> Params::get(const std::string& key) const {
@@ -32,4 +32,4 @@ bool Params::has(const std::string& key) const {
 }
 
 } // namespace engine
-} // namespace lep
+} // namespace aip

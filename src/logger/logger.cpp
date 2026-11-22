@@ -6,7 +6,7 @@
 #include <iomanip>
 #include <filesystem>
 
-namespace lep {
+namespace aip {
 namespace logger {
 
 Logger DefaultLogger;
@@ -88,7 +88,7 @@ void initFileLogger(const std::string& logDir, const std::string& level) {
     auto t = std::time(nullptr);
     auto tm = *std::localtime(&t);
     std::ostringstream filename;
-    filename << logDir << "/lep-" << std::put_time(&tm, "%Y-%m-%d-%H") << ".log";
+    filename << logDir << "/aip-" << std::put_time(&tm, "%Y-%m-%d-%H") << ".log";
     auto file = std::make_shared<std::ofstream>(filename.str(), std::ios::app);
     DefaultLogger.clearWriters();
     DefaultLogger.addWriter(file);
@@ -107,7 +107,7 @@ void initWithConfig(const std::string& logDir, const std::string& logLevel, bool
         auto t = std::time(nullptr);
         auto tm = *std::localtime(&t);
         std::ostringstream filename;
-        filename << logDir << "/lep-" << std::put_time(&tm, "%Y-%m-%d-%H") << ".log";
+        filename << logDir << "/aip-" << std::put_time(&tm, "%Y-%m-%d-%H") << ".log";
         auto file = std::make_shared<std::ofstream>(filename.str(), std::ios::app);
         DefaultLogger.addWriter(file);
     }
@@ -163,4 +163,4 @@ void Fatal(const char* fmt, ...) {
 }
 
 } // namespace logger
-} // namespace lep
+} // namespace aip

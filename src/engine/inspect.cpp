@@ -5,7 +5,7 @@
 #include "engine/common.h"
 #include "engine/register.h"
 
-namespace lep {
+namespace aip {
 namespace engine {
 
 namespace {
@@ -169,4 +169,4 @@ bool parseFullCommand(const std::vector<std::string>& lines, int start,
 }
 
 } // namespace engine
-} // namespace lep
+} // namespace aip

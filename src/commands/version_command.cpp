@@ -2,10 +2,10 @@
 #include "engine/metaprovider.h"
 #include "engine/result.h"
 
-namespace lep {
+namespace aip {
 namespace commands {
 
-// LEPVersion 当前 LEP 指令引擎版本。
+// LEPVersion 当前 AIP 指令引擎版本。
 // 后续发布新版本时，仅需修改此处的版本号。
 const char* const kLEPVersion = "1.4.6";
 
@@ -16,11 +16,11 @@ public:
     }
 
     std::string getMeta() const override {
-        return R"(## 获取LEP版本
+        return R"(## 获取AIP版本
 version
 
 ### 示例
-- # 获取LEP版本
+- # 获取AIP版本
 version#a1b2:)";
     }
 };
@@ -30,4 +30,4 @@ static struct VersionRegistrar {
 } _version_reg;
 
 } // namespace commands
-} // namespace lep
+} // namespace aip

@@ -2,7 +2,7 @@
 
 #include <string>
 
-namespace lep {
+namespace aip {
 namespace engine {
 
 // 工作区路径解析（与 Go 版 engine/workspace.go 对齐）
@@ -32,4 +32,4 @@ void setWorkspaceRoot(const std::string& path);
 std::string getWorkspaceRoot();
 
 } // namespace engine
-} // namespace lep
+} // namespace aip

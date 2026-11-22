@@ -2,7 +2,7 @@
 
 #include <string>
 
-namespace lep {
+namespace aip {
 namespace commands {
 
 // execute 指令日志路径生成（相对 workspace）：./logs/execute_{纳秒}.log
@@ -15,4 +15,4 @@ void appendExecuteLog(const std::string& relPath, const std::string& line);
 void cleanOldExecuteLogsIfNeeded();
 
 } // namespace commands
-} // namespace lep
+} // namespace aip

@@ -5,7 +5,7 @@
 #include <map>
 #include <mutex>
 
-namespace lep {
+namespace aip {
 namespace configure {
 
 bool load(const std::string& configDir = "./config");
@@ -19,4 +19,4 @@ void set(const std::string& key, const std::any& value);
 std::map<std::string, std::any> exportAll();
 
 } // namespace configure
-} // namespace lep
+} // namespace aip

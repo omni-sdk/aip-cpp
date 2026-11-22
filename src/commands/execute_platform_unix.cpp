@@ -13,7 +13,7 @@
 #include <string>
 #include <thread>
 
-namespace lep {
+namespace aip {
 namespace commands {
 
 PlatformExecResult executePlatform(const std::string& cmd,
@@ -113,6 +113,6 @@ void killProcessTree(int pid) {
 }
 
 } // namespace commands
-} // namespace lep
+} // namespace aip
 
 #endif // !_WIN32

@@ -2,7 +2,7 @@
 
 #include <string>
 
-namespace lep {
+namespace aip {
 namespace commands {
 
 // matchResult 匹配结果（与 Go 版 replace_match.go 对齐）
@@ -18,4 +18,4 @@ struct MatchResult {
 MatchResult smartMatch(const std::string& content, const std::string& raw, const std::string& to);
 
 } // namespace commands
-} // namespace lep
+} // namespace aip

@@ -122,25 +122,25 @@ int main(int argc, char* argv[]) {
         } catch (...) {}
     }
 
-    if (!lep::configure::load("config")) {
+    if (!aip::configure::load("config")) {
         std::cerr << "FATAL: config load failed" << std::endl;
         return 1;
     }
-    std::string ws_ = lep::configure::getString("workspace");
+    std::string ws_ = aip::configure::getString("workspace");
     if (ws_.empty()) {
         std::cerr << "FATAL: missing workspace" << std::endl;
         return 1;
     }
 
-    lep::logger::initWithConfig(
-        lep::configure::getString("log_dir"),
-        lep::configure::getString("log_level"),
-        lep::configure::getBool("log_stdout"),
-        lep::configure::getBool("log_file")
+    aip::logger::initWithConfig(
+        aip::configure::getString("log_dir"),
+        aip::configure::getString("log_level"),
+        aip::configure::getBool("log_stdout"),
+        aip::configure::getBool("log_file")
     );
 
     // 注册状态广播监听器
-    lep::engine::setStatusListener(std::make_shared<ws_handler::StatusBroadcaster>());
+    aip::engine::setStatusListener(std::make_shared<ws_handler::StatusBroadcaster>());
 
 #ifdef _WIN32
     WSADATA wd;
@@ -170,12 +170,12 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
-    std::cout << "LEP WebSocket Server running on ws://" << addr << ":" << port << "/ws" << std::endl;
+    std::cout << "AIP WebSocket Server running on ws://" << addr << ":" << port << "/ws" << std::endl;
     std::cout << "API endpoints: http://" << addr << ":" << port << "/api/list, "
               << "/api/send, /api/execute" << std::endl;
 
     // 心跳：配置 <= 0 时关闭
-    int hi = lep::configure::getInt("heartbeat");
+    int hi = aip::configure::getInt("heartbeat");
     if (hi > 0) {
         std::thread(ws_handler::heartbeatThread, hi).detach();
         std::cout << "Heartbeat enabled: " << hi << "s" << std::endl;

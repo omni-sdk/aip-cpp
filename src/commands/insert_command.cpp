@@ -10,7 +10,7 @@
 #include <string>
 #include <vector>
 
-namespace lep {
+namespace aip {
 namespace commands {
 
 namespace {
@@ -304,4 +304,4 @@ static struct InsertRegistrar {
 } _insert_reg;
 
 } // namespace commands
-} // namespace lep
+} // namespace aip

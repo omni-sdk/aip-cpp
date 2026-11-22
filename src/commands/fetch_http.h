@@ -4,7 +4,7 @@
 #include <utility>
 #include <vector>
 
-namespace lep {
+namespace aip {
 namespace commands {
 
 // HttpRequest HTTP 请求参数
@@ -35,4 +35,4 @@ bool httpDownload(const std::string& url, const std::string& savePath,
                   std::string& outMessage, std::string& errMsg);
 
 } // namespace commands
-} // namespace lep
+} // namespace aip

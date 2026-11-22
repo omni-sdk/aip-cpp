@@ -5,7 +5,7 @@
 #include <string>
 #include <sstream>
 
-namespace lep {
+namespace aip {
 namespace commands {
 
 class ChmodCommand : public engine::Command {
