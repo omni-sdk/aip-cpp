@@ -106,9 +106,12 @@ private:
         }
 
         std::string path = engine::resolvePath(relPath);
+        std::error_code ec;
+        if (fs::is_directory(path, ec)) {
+            return engine::Result::error("", "make: path already exists as directory: " + engine::toRelativePath(path));
+        }
         fs::path parent = fs::path(path).parent_path();
-        if (!parent.empty() && parent.string() != ".") {
-            std::error_code ec;
+        if (!parent.empty() && parent.string() != "." && !fs::is_directory(parent, ec)) {
             fs::create_directories(parent, ec);
             if (ec) return engine::Result::error("", "make parent directory failed: " + ec.message());
         }
@@ -149,9 +152,12 @@ private:
                 results.push_back(ensureDirSuffix(engine::toRelativePath(path)));
             } else {
                 std::string path = engine::resolvePath(line);
+                std::error_code ec;
+                if (fs::is_directory(path, ec)) {
+                    return engine::Result::error("", "make: path already exists as directory: " + engine::toRelativePath(path));
+                }
                 fs::path parent = fs::path(path).parent_path();
-                if (!parent.empty() && parent.string() != ".") {
-                    std::error_code ec;
+                if (!parent.empty() && parent.string() != "." && !fs::is_directory(parent, ec)) {
                     fs::create_directories(parent, ec);
                     if (ec) return engine::Result::error("", "make parent directory failed: " + ec.message());
                 }
