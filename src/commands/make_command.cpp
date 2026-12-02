@@ -99,9 +99,13 @@ private:
                               const std::string& encoding) {
         if (isDirPath(relPath)) {
             std::string path = engine::resolvePath(relPath);
+            std::string pathNoSlash = path;
+            while (!pathNoSlash.empty() && (pathNoSlash.back() == '/' || pathNoSlash.back() == '\\')) {
+                pathNoSlash.pop_back();
+            }
             std::error_code ec;
-            if (fs::is_regular_file(path, ec)) {
-                return engine::Result::error("", "make: path already exists as file: " + engine::toRelativePath(path));
+            if (!pathNoSlash.empty() && fs::exists(pathNoSlash, ec) && !fs::is_directory(pathNoSlash, ec)) {
+                return engine::Result::error("", "make: path already exists as file: " + engine::toRelativePath(pathNoSlash));
             }
             fs::create_directories(path, ec);
             if (ec) return engine::Result::error("", "make directory failed: " + ec.message());
@@ -149,9 +153,13 @@ private:
 
             if (isDirPath(line)) {
                 std::string path = engine::resolvePath(line);
+                std::string pathNoSlash = path;
+                while (!pathNoSlash.empty() && (pathNoSlash.back() == '/' || pathNoSlash.back() == '\\')) {
+                    pathNoSlash.pop_back();
+                }
                 std::error_code ec;
-                if (fs::is_regular_file(path, ec)) {
-                    return engine::Result::error("", "make: path already exists as file: " + engine::toRelativePath(path));
+                if (!pathNoSlash.empty() && fs::exists(pathNoSlash, ec) && !fs::is_directory(pathNoSlash, ec)) {
+                    return engine::Result::error("", "make: path already exists as file: " + engine::toRelativePath(pathNoSlash));
                 }
                 fs::create_directories(path, ec);
                 if (ec) return engine::Result::error("", "make directory failed: " + ec.message());
