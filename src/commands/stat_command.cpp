@@ -53,9 +53,20 @@ private:
         auto info = fs::directory_entry(path); // 获取详细信息
         std::ostringstream oss;
         oss << "Name: " << info.path().filename().string() << "\n";
-        oss << "Size: " << info.file_size() << " bytes\n";
+        std::error_code ec2;
+        if (info.is_directory(ec2)) {
+            oss << "Size: 0 bytes\n";
+        } else {
+            auto sz = info.file_size(ec2);
+            oss << "Size: " << (ec2 ? 0 : sz) << " bytes\n";
+        }
         oss << "Mode: " << formatPerms(info) << "\n";
-        auto lwt = info.last_write_time();
+        auto lwt = info.last_write_time(ec2);
+        if (ec2) {
+            oss << "ModTime: unknown\n";
+            oss << "IsDir: " << (info.is_directory(ec2) ? "true" : "false");
+            return engine::Result::success("", oss.str());
+        }
         auto sctp = std::chrono::time_point_cast<std::chrono::system_clock::duration>(
             lwt - fs::file_time_type::clock::now() + std::chrono::system_clock::now());
         std::time_t tt = std::chrono::system_clock::to_time_t(sctp);
@@ -67,9 +78,11 @@ private:
     }
 
     std::string formatPerms(const fs::directory_entry& entry) {
-        auto perms = entry.status().permissions();
+        std::error_code ecp;
+        auto st = entry.status(ecp);
+        auto perms = ecp ? fs::perms::none : st.permissions();
         std::string result;
-        result += (entry.is_directory() ? "d" : "-");
+        result += (entry.is_directory(ecp) ? "d" : "-");
         result += (perms & fs::perms::owner_read) != fs::perms::none ? "r" : "-";
         result += (perms & fs::perms::owner_write) != fs::perms::none ? "w" : "-";
         result += (perms & fs::perms::owner_exec) != fs::perms::none ? "x" : "-";

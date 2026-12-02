@@ -6,6 +6,7 @@
 
 #include <filesystem>
 #include <fstream>
+#include <iostream>
 #include <sstream>
 #include <string>
 #include <vector>
@@ -51,6 +52,7 @@ public:
     engine::Result execute(const engine::Params& params) override {
         std::string relPath = params.mainParam;
         if (relPath.empty()) return engine::Result::error("", "make: missing path");
+
 
         std::string content = params.getString("text");
         std::string encodingStr = engine::normalizeEncoding(params.getString("encoding"));
