@@ -100,6 +100,9 @@ private:
         if (isDirPath(relPath)) {
             std::string path = engine::resolvePath(relPath);
             std::error_code ec;
+            if (fs::is_regular_file(path, ec)) {
+                return engine::Result::error("", "make: path already exists as file: " + engine::toRelativePath(path));
+            }
             fs::create_directories(path, ec);
             if (ec) return engine::Result::error("", "make directory failed: " + ec.message());
             return engine::Result::success("", ensureDirSuffix(engine::toRelativePath(path)));
@@ -147,6 +150,9 @@ private:
             if (isDirPath(line)) {
                 std::string path = engine::resolvePath(line);
                 std::error_code ec;
+                if (fs::is_regular_file(path, ec)) {
+                    return engine::Result::error("", "make: path already exists as file: " + engine::toRelativePath(path));
+                }
                 fs::create_directories(path, ec);
                 if (ec) return engine::Result::error("", "make directory failed: " + ec.message());
                 results.push_back(ensureDirSuffix(engine::toRelativePath(path)));
