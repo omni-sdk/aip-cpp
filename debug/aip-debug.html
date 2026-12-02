@@ -272,7 +272,7 @@ class ThemeManager {
   }
 }
 class AipParser {
-  static HEADER_RE = /^([a-zA-Z][a-zA-Z0-9_-]*\.)?[a-zA-Z][a-zA-Z0-9_-]*#[a-zA-Z0-9_-]+(\?|:([^#]*)|@[a-zA-Z0-9_-]+:\S*)$/;
+  static HEADER_RE = /^([a-zA-Z][a-zA-Z0-9_-]*\.)?[a-zA-Z][a-zA-Z0-9_-]*#[a-zA-Z0-9_-]{1,32}(:(.*)|@[a-zA-Z0-9_-]{2,32}:|\?)$/;
   static isHeader(line) { return AipParser.HEADER_RE.test(line); }
   static parseHeader(line) {
     const hashIdx = line.indexOf('#');
