@@ -228,10 +228,10 @@ https://gitee.com/omni-kit/aip-cpp.git
 | Gitee | [omni-kit](https://gitee.com/omni-kit) |
 | AtomGit | [omni-kit](https://atomgit.com/omni-kit) |
 | 邮箱 | joe_sen@yeah.net |
-| 许可证 | MIT License |
+| 许可证 | AGPL-3.0 |
 
 ## 许可证
 
-MIT License - 详见 [LICENSE](./LICENSE)
+AGPL-3.0 - 详见 [LICENSE](./LICENSE)
 
 Copyright (c) 2026 Shi XIngyue
